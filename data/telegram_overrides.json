@@ -1,0 +1,26 @@
+{
+  "_doc": "Corrections the importer can't infer. doros_dafrani.series.<id>: title/description/sec/drop; doros_dafrani.skip_posts/header_posts/section_posts: post ids; lessons.<lesson id>: title/section/hd/note. Every value comes from the channel posts.",
+  "doros_dafrani": {
+    "series": {
+      "d4037": {
+        "title": "دروس قديمة من مجالس الجمعة"
+      }
+    },
+    "ignore_section_titles": [
+      "بسم الله"
+    ]
+  },
+  "khutb_dafrani": {},
+  "sard_dafrani": {},
+  "lessons": {
+    "doros-5718": {
+      "title": "شرح الأربعون في الأحكام للحافظ المنذري (١)"
+    },
+    "doros-5719": {
+      "title": "شرح الأربعون في الأحكام للحافظ المنذري (٢)"
+    },
+    "doros-4559": {
+      "title": "شرح كتاب الصيام من مصنف عبدالرزاق"
+    }
+  }
+}
