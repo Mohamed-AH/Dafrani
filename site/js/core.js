@@ -2,12 +2,12 @@
 import { ICONS, BRANDS } from "./icons.js";
 
 /* Absolute base for link previews (og:image/og:url), canonical links and the sitemap. No domain is chosen yet:
-   set SITE_URL in the build environment (DEPLOY.md). The workers.dev address is the default until then. */
-export const SITE = ((typeof process !== "undefined" && process.env && process.env.SITE_URL) || "https://dafrani.workers.dev").replace(/\/$/, "");
-export const NAME = "الشيخ إبراهيم بن أحمد ظفراني";
+   set SITE_URL in the build environment (DEPLOY.md). The live workers.dev address is the default. */
+export const SITE = ((typeof process !== "undefined" && process.env && process.env.SITE_URL) || "https://dafrani.emah84.workers.dev").replace(/\/$/, "");
+export const NAME = "الشيخ إبراهيم بن أحمد بن عبدالله ظفراني";
 export const NAME_FULL = `${NAME} حفظه الله`;
-export const OFFICIAL_PRE = "المكتبة الصوتية لفضيلة الشيخ";
-export const FULL_NAME = "إبراهيم بن أحمد ظفراني";
+export const OFFICIAL_PRE = "الموقع الرسمي لفضيلة الشيخ";
+export const FULL_NAME = "إبراهيم بن أحمد بن عبدالله ظفراني";
 export const ROLE = "";   // the team's wording for his posts, when supplied
 export const OFFICIAL_NAME = `${OFFICIAL_PRE} ${FULL_NAME}`;
 export const SHORT_NAME = "ظفراني";   // the name under the home-screen icon (manifest short_name, apple-mobile-web-app-title in shell.html)

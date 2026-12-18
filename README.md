@@ -1,4 +1,4 @@
-# المكتبة الصوتية لفضيلة الشيخ إبراهيم بن أحمد ظفراني
+# الموقع الرسمي لفضيلة الشيخ إبراهيم بن أحمد بن عبدالله ظفراني
 
 The Sheikh's lessons, Friday sermons and sard sittings, taken from his three Telegram channels and arranged in series.
 Same engine as [Ibrahim_elmohaymid](https://github.com/Mohamed-AH/Ibrahim_elmohaymid) (plain HTML/CSS/JS, no
@@ -6,7 +6,7 @@ dependencies, pre-rendered pages, a Cloudflare Worker with static assets, audio 
 
 | | |
 |---|---|
-| Recordings | 8,191, in 164 series (doros_dafrani, khutb_dafrani and the sard channel) |
+| Recordings | 8,191, in 164 series (doros_dafrani, khutb_dafrani and ebrahimdafrani, the sard channel) |
 | Content | `site/data/library.json`, made by `tools/import_telegram.py` from `data/telegram/*.jsonl` |
 | Build | `node scripts/build.mjs` → `dist/` (one HTML file per page, sitemap, robots, 404) |
 | Hosting | Cloudflare Worker `dafrani` + R2 bucket `dafrani-media`, see [DEPLOY.md](DEPLOY.md) |
