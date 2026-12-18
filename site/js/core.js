@@ -2,8 +2,8 @@
 import { ICONS, BRANDS } from "./icons.js";
 
 /* Absolute base for link previews (og:image/og:url), canonical links and the sitemap. No domain is chosen yet:
-   set SITE_URL in the build environment (DEPLOY.md). The workers.dev address is the default until then. */
-export const SITE = ((typeof process !== "undefined" && process.env && process.env.SITE_URL) || "https://dafrani.workers.dev").replace(/\/$/, "");
+   set SITE_URL in the build environment (DEPLOY.md). The live workers.dev address is the default. */
+export const SITE = ((typeof process !== "undefined" && process.env && process.env.SITE_URL) || "https://dafrani.emah84.workers.dev").replace(/\/$/, "");
 export const NAME = "الشيخ إبراهيم بن أحمد ظفراني";
 export const NAME_FULL = `${NAME} حفظه الله`;
 export const OFFICIAL_PRE = "المكتبة الصوتية لفضيلة الشيخ";
