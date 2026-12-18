@@ -17,11 +17,11 @@ npx wrangler deploy
 
 The site is then at `https://dafrani.<your-subdomain>.workers.dev`.
 
-Build variables (dashboard: the Worker → *Settings* → *Build* → *Variables*):
+Build variables (dashboard: the Worker → *Settings* → *Build* → *Variables and secrets*). They must be build variables: the site reads them only while it builds, so the same names under *Runtime variables and secrets* have no effect:
 
 | Variable | Value | Why |
 |---|---|---|
-| `SITE_URL` | e.g. `https://dafrani.<your-subdomain>.workers.dev`, later the real domain | canonical links, sitemap, link previews |
+| `SITE_URL` | the real domain, once there is one (until then the code uses `https://dafrani.emah84.workers.dev`) | canonical links, sitemap, link previews |
 | `SHOW_UNHOSTED` | `1` | keep every lesson on the site while its audio is still only on Telegram (see below) |
 | `PUBLIC` | `1`, once the Sheikh approves the site | until then `robots.txt` asks search engines to stay away |
 
