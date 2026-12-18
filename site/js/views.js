@@ -77,7 +77,7 @@ function crumbs(items) {
 const mkPage = o => ({ status: 200, noindex: false, jsonld: [], image: OG_DEFAULT, ogType: "website", nav: "", wire: { t: "none" }, ...o,
   html: `${o.band ? `<div class="band${o.bandCls ? " " + o.bandCls : ""}">${o.band}</div>` : ""}<div class="wrap page">${o.html}</div>` });
 const band = (inner, cls = "") => `<div class="wrap band-in${cls ? " " + cls : ""}">${inner}</div>`;
-const SITE_SUFFIX = " | المكتبة الصوتية للشيخ إبراهيم ظفراني";
+const SITE_SUFFIX = " | الموقع الرسمي للشيخ إبراهيم ظفراني";
 const withSite = t => t + SITE_SUFFIX;
 /* link previews (WhatsApp, Telegram, X): the page's own title; the site name comes from og:site_name */
 export const ogTitle = p => p.title.endsWith(SITE_SUFFIX) ? p.title.slice(0, -SITE_SUFFIX.length) : p.title;
