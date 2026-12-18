@@ -28,9 +28,7 @@ MEDIA_BASE=https://pub-….r2.dev            # or https://media.<site domain>
 The first run asks for your phone number and the code Telegram sends. The login stays in `.telegram.session`
 (git-ignored); treat that file like a password.
 
-**The sard channel has no public username**, so its lessons link to `t.me/c/1790988066/<post>`, which opens only for
-members. Your Telegram account must have joined it for the script to read its files. If the channel gets a public
-username, put it in `tools/import_telegram.py` and the links become public.
+The sard channel's lessons link to its public address, `t.me/ebrahimdafrani/<post>`.
 
 ## Running it
 

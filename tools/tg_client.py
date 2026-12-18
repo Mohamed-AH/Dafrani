@@ -16,7 +16,7 @@ SESSION_FILE = ROOT / ".telegram"          # Telethon adds ".session"
 # are written on the same clock and old lesson dates never move (see CLAUDE.md, catch-up).
 EXPORT_TZ = timezone(timedelta(hours=5, minutes=30))
 NOT_INCLUDED = "(File not included. Change data exporting settings to download.)"
-CHANNEL_IDS = {"doros_dafrani": "1666334806", "khutb_dafrani": "3573739738"}   # as Telegram Desktop writes them
+CHANNEL_IDS = {"doros_dafrani": "1666334806", "khutb_dafrani": "3573739738", "ebrahimdafrani": "1790988066"}   # as Telegram Desktop writes them
 
 
 def load_env():
