@@ -31,7 +31,7 @@ ROOT = Path(__file__).resolve().parent.parent
 LIBRARY = ROOT / "site" / "data" / "library.json"
 MANIFEST = ROOT / "site" / "data" / "media.json"
 NO_AUDIO = ROOT / "data" / "no_audio.json"   # {"<t.me link>": "why"}: lessons whose file cannot come from Telegram (skipped)
-POST = re.compile(r"^https://t\.me/(?:c/)?([A-Za-z0-9_]{4,32})/(\d+)$")   # t.me/<name>/<id>, or t.me/c/<numeric id>/<id> (a channel with no public name: the sard channel)
+POST = re.compile(r"^https://t\.me/(?:c/)?([A-Za-z0-9_]{4,32})/(\d+)$")   # t.me/<name>/<id>, or t.me/c/<numeric id>/<id> (a channel with no public name)
 
 
 def load_env():
@@ -136,7 +136,7 @@ class FileSource:
         return os.path.getsize(dst)
 
 
-CHANNEL_IDS = {"doros_dafrani": "1666334806", "khutb_dafrani": "3573739738"}   # @name -> the numeric id Telegram Desktop writes in result.json (a t.me/c/ link carries the id itself)
+CHANNEL_IDS = {"doros_dafrani": "1666334806", "khutb_dafrani": "3573739738", "ebrahimdafrani": "1790988066"}   # @name -> the numeric id Telegram Desktop writes in result.json (a t.me/c/ link carries the id itself)
 
 
 class TelegramSource:

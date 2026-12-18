@@ -28,7 +28,7 @@ SRC = ROOT / "data" / "telegram"
 OUT = ROOT / "site" / "data" / "library.json"
 OVR = ROOT / "data" / "telegram_overrides.json"
 
-SARD_CHANNEL_ID = 1790988066   # the sard channel has no public username: its posts are linked as t.me/c/<id>/<post>
+SARD_CHANNEL = "ebrahimdafrani"   # the sard channel (id 1790988066) is public at t.me/ebrahimdafrani
 
 AR_DIGITS = str.maketrans("٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹", "01234567890123456789")
 INVISIBLE = re.compile(r"[\u200b-\u200f\u2066-\u2069\u202a-\u202e\ufeff]")
@@ -92,7 +92,7 @@ def load(ch):
 
 
 def post_url(ch, mid):
-    return f"https://t.me/c/{SARD_CHANNEL_ID}/{mid}" if ch == "sard_dafrani" else f"https://t.me/{ch}/{mid}"
+    return f"https://t.me/{SARD_CHANNEL}/{mid}" if ch == "sard_dafrani" else f"https://t.me/{ch}/{mid}"
 
 
 def lesson(ch, m, title, series, **kw):
