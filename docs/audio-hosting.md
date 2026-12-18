@@ -1,0 +1,56 @@
+# Hosting the audio in R2
+
+The Telegram exports hold no audio files. Until a lesson's file is hosted, its page links to the Telegram post.
+`tools/fetch_audio.py` fetches the files from Telegram, shrinks them and puts them in the R2 bucket `dafrani-media`;
+after the next deploy those lessons play on the site and can be downloaded under their titles.
+
+Run it on your own computer. It is resumable: stop it any time (Ctrl+C) and run it again later. Nothing is downloaded twice.
+
+## One-time setup
+
+1. Python 3.10+, ffmpeg, then `pip install -r tools/requirements-mirror.txt` (boto3 + telethon). `pip install cryptg`
+   makes downloads much faster.
+2. Telegram API key for your own account: https://my.telegram.org → *API development tools* → create an app. Copy
+   `api_id` and `api_hash`.
+3. The R2 bucket and its API token: [DEPLOY.md](../DEPLOY.md), step 2.
+4. A `.env` file in the repo root (git-ignored):
+
+```
+TG_API_ID=1234567
+TG_API_HASH=0123456789abcdef0123456789abcdef
+R2_ACCOUNT_ID=<32-character account id>
+R2_ACCESS_KEY_ID=<access key id>
+R2_SECRET_ACCESS_KEY=<secret access key>
+R2_BUCKET=dafrani-media
+MEDIA_BASE=https://pub-….r2.dev            # or https://media.<site domain>
+```
+
+The first run asks for your phone number and the code Telegram sends. The login stays in `.telegram.session`
+(git-ignored); treat that file like a password.
+
+**The sard channel has no public username**, so its lessons link to `t.me/c/1790988066/<post>`, which opens only for
+members. Your Telegram account must have joined it for the script to read its files. If the channel gets a public
+username, put it in `tools/import_telegram.py` and the links become public.
+
+## Running it
+
+```
+python tools/fetch_audio.py --dry-run                     # what is still missing (newest first)
+python tools/fetch_audio.py --limit 3                     # three lessons first; deploy and listen to them
+python tools/fetch_audio.py --max-gb 3                    # a batch: stop after about 3 GB downloaded
+python tools/fetch_audio.py --series khutab               # only some series
+python tools/fetch_audio.py --export "~/Downloads/Telegram Desktop/ChatExport_…"   # use files you already exported
+```
+
+Then commit `site/data/media.json` (or pass `--commit-every 25`). Mind [DEPLOY.md](../DEPLOY.md) step 3:
+once `media.json` exists, set `SHOW_UNHOSTED=1` to keep the lessons that aren't hosted yet.
+
+## What it does with each file
+
+1. Downloads the original from the post (one request every 4 seconds, waits when Telegram asks it to).
+2. ffmpeg: mono 48 kbps AAC, loudness −16 LUFS, `faststart`. About 21 MB per hour of speech.
+3. Uploads to `audio/<first 16 hex of sha256>.m4a`, cached for a year.
+4. Records `Telegram post → {url, size, duration}` in `site/data/media.json`.
+
+Other options: `--redo <t.me link> [--file x.m4a]` replaces one lesson's audio; `--relink` rewrites the links after
+moving the bucket to a custom domain.

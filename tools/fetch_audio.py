@@ -9,8 +9,8 @@ r"""Download the lesson audio from Telegram, shrink it, and host it in our own C
     python tools/fetch_audio.py --dry-run                 # what is still missing
     python tools/fetch_audio.py --max-gb 2                # a batch: stop after ~2 GB downloaded
     python tools/fetch_audio.py --max-gb 5 --commit-every 25   # also commit + push site/data/media.json as it goes
-    python tools/fetch_audio.py --redo https://t.me/jabiri/755 --file ~/Downloads/right.m4a   # replace one lesson's audio with a file you have
-    python tools/fetch_audio.py --export ~/Downloads/Telegram\ Desktop/ChatExport_jabiri   # use files already exported by Telegram Desktop
+    python tools/fetch_audio.py --redo https://t.me/doros_dafrani/755 --file ~/Downloads/right.m4a   # replace one lesson's audio with a file you have
+    python tools/fetch_audio.py --export ~/Downloads/Telegram\ Desktop/ChatExport_doros_dafrani   # use files already exported by Telegram Desktop
 
 For each lesson in site/data/library.json that has no audio of ours yet, newest first:
   1. get the file of its Telegram post (t.me/<channel>/<id>) - through your own Telegram account (Telethon, read-only, slow
@@ -31,7 +31,7 @@ ROOT = Path(__file__).resolve().parent.parent
 LIBRARY = ROOT / "site" / "data" / "library.json"
 MANIFEST = ROOT / "site" / "data" / "media.json"
 NO_AUDIO = ROOT / "data" / "no_audio.json"   # {"<t.me link>": "why"}: lessons whose file cannot come from Telegram (skipped)
-POST = re.compile(r"^https://t\.me/([A-Za-z0-9_]{4,32})/(\d+)$")
+POST = re.compile(r"^https://t\.me/(?:c/)?([A-Za-z0-9_]{4,32})/(\d+)$")   # t.me/<name>/<id>, or t.me/c/<numeric id>/<id> (a channel with no public name: the sard channel)
 
 
 def load_env():
@@ -118,8 +118,8 @@ class ExportSource:
         print(f"export folder(s): {len(self.files)} files", file=sys.stderr)
 
     def fetch(self, channel, msg_id, dst):
-        cid = CHANNEL_IDS.get(channel)
-        p = self.files.get((cid, msg_id)) if cid else None
+        cid = channel if channel.isdigit() else CHANNEL_IDS.get(channel)
+        p = self.files.get((cid, int(msg_id))) if cid else None
         if not p: raise LookupError("not in the export folder(s)")
         shutil.copyfile(p, dst)
         return os.path.getsize(dst)
@@ -136,7 +136,7 @@ class FileSource:
         return os.path.getsize(dst)
 
 
-CHANNEL_IDS = {"mohaymid": "1654315540", "alnfjeizpzofcj": "1959206378", "Ibrahim_elmohaymid_cours": "3742339124"}   # @name -> the numeric id Telegram Desktop writes in result.json
+CHANNEL_IDS = {"doros_dafrani": "1666334806", "khutb_dafrani": "3573739738"}   # @name -> the numeric id Telegram Desktop writes in result.json (a t.me/c/ link carries the id itself)
 
 
 class TelegramSource:
@@ -151,7 +151,10 @@ class TelegramSource:
     def fetch(self, channel, msg_id, dst):
         wait = self.pause - (time.monotonic() - self.last)
         if wait > 0: time.sleep(wait)
-        msg = self.client.get_messages(channel, ids=msg_id)
+        if channel.isdigit():                             # t.me/c/<id>: a channel you have joined, found among your dialogs
+            if not getattr(self, "dialogs", False): self.client.get_dialogs(); self.dialogs = True
+            channel = int("-100" + channel)
+        msg = self.client.get_messages(channel, ids=int(msg_id))
         self.last = time.monotonic()
         if not msg or not msg.media: raise LookupError("post not found or has no file")
         def progress(done, total):
