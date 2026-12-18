@@ -1,4 +1,4 @@
-# المكتبة الصوتية لفضيلة الشيخ إبراهيم بن أحمد ظفراني
+# الموقع الرسمي لفضيلة الشيخ إبراهيم بن أحمد بن عبدالله ظفراني
 
 The Sheikh's lessons, Friday sermons and sard sittings, taken from his three Telegram channels and arranged in series.
 Same engine as [Ibrahim_elmohaymid](https://github.com/Mohamed-AH/Ibrahim_elmohaymid) (plain HTML/CSS/JS, no
