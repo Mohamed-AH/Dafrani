@@ -29,6 +29,12 @@ npx wrangler dev                           # or: npx serve dist
 
 Every title, description and date comes from the posts themselves; nothing is written in by hand.
 
+## Update the lesson schedule
+
+Edit `site/data/schedule.json` only (its `_help` lines explain each field). Set `"status": "paused"` while lessons are
+suspended and `"active"` when they run; add, move or remove books per day and prayer; set `checked` to the day you
+compared it with the Sheikh's own timetable. The page, the home-page line and the menus follow the file.
+
 ## Layout
 
 ```

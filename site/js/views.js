@@ -3,7 +3,7 @@
 import {
   SITE, NAME, NAME_FULL, OFFICIAL_PRE, FULL_NAME, ROLE, OFFICIAL_NAME, YT_CHANNEL, TG_CHANNEL, LINKS, CONTACT_MSG, socials, SECTIONS, COVER, COVER_PALETTE, PAGE, MAXQ,
   state, byId, seriesById, secById, ic, esc, fmtNum, counted, fmtYear, ldate, dur, isoDur, hours, dg, cleanQuery, oneOf, safeUrl, safeYt, safeLang, safeDecode, jsonLd, norm,
-  DOCS, hasDocs, CONTACT, SCHEDULE, todayRiyadh, kindIcon, useLabel, label, mainTitle, fullTitle, secOfSeries, secOfLesson, seriesOrder, lang, thumb, STAR, match, sectionCount, visible, isFlat, seriesIn, href, fmtDate,
+  DOCS, hasDocs, CONTACT, SCHEDULE, SLOTS, hasSchedule, townIn, brand, todayRiyadh, kindIcon, useLabel, label, mainTitle, fullTitle, secOfSeries, secOfLesson, seriesOrder, lang, thumb, STAR, match, sectionCount, visible, isFlat, seriesIn, href, fmtDate,
 } from "./core.js";
 
 const OG_DEFAULT = SITE + "/og/default.png";
@@ -103,7 +103,7 @@ function home() {
   const fihris = `<ol class="fihris">${vis.map((s, i) => `<li style="--i:${i}"><a href="${href.section(s)}"><span class="fx">${fmtNum(i + 1)}</span><span class="ft">${s.title}<small>${s.desc}</small></span><span class="fd" aria-hidden="true"></span><span class="fn">${fmtNum(sectionCount(s.id))}</span></a></li>`).join("")}</ol>`;
   const html = `
     ${head2("الفهرس", more(href.library(), "كل الأقسام"))}${fihris}
-    ${SCHEDULE.items.length ? `${head2("جدول الدروس الأسبوعي", more(href.schedule(), "الجدول وإعلانه"))}${scheduleTable()}` : ""}
+    ${hasSchedule() ? `${head2("جدول الدروس", more(href.schedule(), "الأسبوع كاملًا"))}${scheduleTeaser()}` : ""}
     ${state.ann.length ? `${head2("إعلانات الدروس", more(href.announcements(), "كل الإعلانات"))}<div class="posters strip">${state.ann.slice(0, 6).map((a, i) => poster(a, i)).join("")}</div>` : ""}
     ${hasDocs() ? `${head2("التزكيات والوصايا", more(href.documents(), "عرض الكل"))}<div class="posters strip">${docsHome()}</div>` : ""}
     ${bio ? `<section class="about-teaser" aria-labelledby="ab-h"><h2 id="ab-h">عن الشيخ</h2>${bio.summary ? `<p>${esc(bio.summary)}</p>` : ""}<a class="btn" href="${href.about()}">اقرأ المزيد ${ic("chevron-left", 16)}</a></section>` : ""}
@@ -328,41 +328,120 @@ function announcementsPage() {
   });
 }
 
-/* The weekly schedule (SCHEDULE in core.js): the book links to its series, the number to the latest lesson given at that mosque.
-   «جديد» marks a series whose latest lesson is under NEW_DAYS days old; app.js hides it once that date passes (pages are pre-rendered). */
-const NEW_DAYS = 7;
-const addDays = (iso, n) => new Date(Date.parse(iso + "T00:00:00Z") + n * 864e5).toISOString().slice(0, 10);
-function schedLatest(x) {
-  if (!x.series || !seriesById[x.series]) return null;
-  const re = x.match ? new RegExp(x.match) : null;
-  const ls = state.DB.lessons.filter(l => l.series === x.series && (!re || re.test(l.title)));
-  return ls.length ? { n: ls.length, last: ls.reduce((a, l) => (l.date || "") > (a.date || "") ? l : a) } : null;
+/* ───────── The weekly schedule (/schedule/ and the home page) ─────────
+   Everything here comes from site/data/schedule.json (SCHEDULE in core.js). The page is pre-rendered without anything that
+   depends on the hour; js/schedule.js then marks today, works out the adhan times and, while lessons run, the next lesson. */
+const SG = {   /* the prayer marks: the sun's place in the sky over a horizon, in the line style of the hut mark */
+  fajr: '<path d="M3 19h18"/><path d="M7 19a5 5 0 0 1 10 0"/><path d="M12 6v5m-3-2 3-3 3 3"/>',
+  dhuhr: '<circle cx="12" cy="10" r="4"/><path d="M12 2v1.5M12 16.5V18M4 10h1.5M18.5 10H20M6.3 4.3l1 1M16.7 4.3l-1 1"/><path d="M3 21h18"/>',
+  asr: '<circle cx="15.5" cy="9" r="3.6"/><path d="M15.5 2.2v1.3M21.5 9h1.3M19.8 4.7l.9-.9M10 4.7l-.9-.9"/><path d="M2 19h20"/><path d="M5 19l3.5-3.5L12 19l3.5-3.5L19 19"/>',
+  maghrib: '<path d="M2 17h20"/><path d="M6 17a6 6 0 0 1 12 0"/><path d="M12 5.5V8M4.6 9.6l1.6 1.6M19.4 9.6l-1.6 1.6"/><path d="M8 21h8"/>',
+  isha: '<path d="M19.5 14.6A8 8 0 1 1 9.4 4.5a6.4 6.4 0 0 0 10.1 10.1z"/><path d="M18 3.5l.7 1.6 1.6.7-1.6.7-.7 1.6-.7-1.6-1.6-.7 1.6-.7z"/>',
+};
+export const sg = (k, n = 22) => `<svg class="ic sg" width="${n}" height="${n}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${SG[k] || ""}</svg>`;
+const hits = new Map();
+const bookHref = b => {
+  if (b.series && seriesById[b.series]) return href.series(b.series);
+  if (!b.q) return "";
+  if (!hits.has(b.q)) hits.set(b.q, state.DB.lessons.some(l => match(l, b.q)));
+  return hits.get(b.q) ? href.search("?q=" + encodeURIComponent(b.q)) : "";
+};
+const bookKey = b => b.series || (b.q ? "q:" + b.q : "t:" + norm(b.title.replace(/^شرح\s+/, "")));
+const placeTxt = k => { const p = SCHEDULE.places[k]; return p ? `${esc(p.name)}${p.town ? "، " + esc(p.town) : ""}` : ""; };
+const slotDays = () => SCHEDULE.week.filter(d => d.sessions.length);
+const nBooks = d => d.sessions.reduce((a, s) => a + s.books.length, 0);
+const adhan = (k, place) => `<span class="sk-adh" data-p="${k}" data-place="${esc(place)}"></span>`;
+
+function skBook(b) {
+  const h = bookHref(b), t = `${esc(b.title)}${b.by ? ` <small>${esc(b.by)}</small>` : ""}`;
+  return `<li data-s="${b.subject}">${h ? `<a href="${h}" title="تسجيلات ${esc(b.title)} في المكتبة">${t}</a>` : `<span>${t}</span>`}</li>`;
 }
-export function scheduleTable(cls = "") {
-  const today = todayRiyadh();
-  const rows = SCHEDULE.items.map(x => {
-    const s = x.series && seriesById[x.series], got = schedLatest(x);
-    const until = got && /^\d{4}-\d\d-\d\d$/.test(got.last.date || "") ? addDays(got.last.date, NEW_DAYS) : "";
-    const fresh = until && until >= today ? `<span class="sc-new" data-until="${until}">جديد</span>` : "";
-    const book = s ? `<a href="${href.series(s.id)}">${esc(x.book)}</a>${fresh}` : `<span>${esc(x.book)}</span>`;
-    const last = got ? `<a class="sc-n" href="${href.lesson(got.last.id)}" title="آخر درس: ${esc(fullTitle(got.last))}" aria-label="آخر درس، ${counted(got.n, "lesson")}: ${esc(fullTitle(got.last))}">${fmtNum(got.n)}</a>`
-      : `<span class="sc-n none" title="لم تُنشر دروس منه بعد" aria-label="لم تُنشر دروس منه بعد">—</span>`;
-    return `<tr><td class="sc-day">${esc(x.when)}</td><td class="sc-time">${esc(x.time)}</td>
-      <td class="sc-book">${book}<span class="sc-place">${ic("map-pin", 14)} ${esc(x.mosque)}، ${esc(x.area)}</span></td><td class="sc-last">${last}</td></tr>`;
-  }).join("");
-  const tog = (v, i, t, on) => `<button type="button" data-sv="${v}" aria-pressed="${on}">${ic(i, 16)} ${t}</button>`;
-  return `<div class="sv" role="group" aria-label="طريقة عرض الجدول">${tog("cards", "layout-list", "بطاقات", true)}${tog("table", "table-2", "جدول", false)}</div>
-    <div class="sched-w${cls ? " " + cls : ""}"><table class="sched"><caption class="sr-only">${esc(SCHEDULE.title)} ${esc(SCHEDULE.year)}</caption>
-    <thead><tr><th scope="col">اليوم</th><th scope="col">الوقت</th><th scope="col">الدرس والمكان</th><th scope="col">آخر درس</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+function skSession(s) {
+  return `<div class="sk-slot" data-slot="${s.after}" style="--c:${SCHEDULE.slots.indexOf(s.after) + 2}">
+    <p class="sk-when">${sg(s.after)}<b>${SLOTS[s.after].t}</b>${adhan(s.after, s.place)}</p>
+    <ol class="sk-books">${s.books.map(skBook).join("")}</ol>
+    <p class="sk-place">${ic("map-pin", 15)} ${placeTxt(s.place)}</p></div>`;
+}
+/* the week: a timetable on wide screens (a row per day, a column per prayer), a stack of day cards on phones */
+function skWeek() {
+  const cols = SCHEDULE.slots;
+  const day = (d, i) => {
+    const n = nBooks(d);
+    return `<section class="sk-day${d.sessions.length ? "" : " sk-rest"}" id="d-${d.k}" data-day="${d.k}" aria-labelledby="h-${d.k}" style="--i:${i}">
+      <h3 class="sk-dn" id="h-${d.k}"><span class="sk-dw">${d.t}</span><span class="sk-tag" hidden>اليوم</span>
+      <small>${d.sessions.length ? `${counted(d.sessions.length, "sitting")}، ${counted(n, "book")}` : "لا دروس"}</small></h3>
+      ${d.sessions.length ? cols.map(c => { const s = d.sessions.find(x => x.after === c); return s ? skSession(s) : `<div class="sk-slot sk-none" style="--c:${cols.indexOf(c) + 2}" aria-hidden="true"></div>`; }).join("")
+        : `<p class="sk-off">لا دروس في هذا اليوم</p>`}</section>`;
+  };
+  return `<div class="sk-week" style="--cols:${cols.length}">
+    <div class="sk-hd" aria-hidden="true"><span></span>${cols.map(c => `<span>${sg(c, 20)} ${SLOTS[c].t}</span>`).join("")}</div>
+    ${SCHEDULE.week.map(day).join("")}</div>`;
+}
+const skDays = () => `<nav class="sk-days" aria-label="أيام الأسبوع">${SCHEDULE.week.map(d => `<a href="#d-${d.k}" data-day="${d.k}"${d.sessions.length ? "" : ' class="rest"'}><b>${d.t}</b><small>${d.sessions.length ? counted(d.sessions.length, "sitting") : "لا دروس"}</small></a>`).join("")}</nav>`;
+const subjectsUsed = () => SECTIONS.filter(s => SCHEDULE.week.some(d => d.sessions.some(x => x.books.some(b => b.subject === s.id))));
+const skFilter = () => `<div class="sk-filter" role="group" aria-label="اعرض كتب علم واحد">
+    <button type="button" data-f="" aria-pressed="true">الكل</button>${subjectsUsed().map(s => `<button type="button" data-f="${s.id}" aria-pressed="false">${s.title}</button>`).join("")}</div>`;
+
+/* every book once, with each day and time it is read: what a student looks for first */
+function skIndex() {
+  const books = new Map();
+  for (const d of SCHEDULE.week) for (const s of d.sessions) for (const b of s.books) {
+    const k = bookKey(b), e = books.get(k) || { b, when: [] };
+    if (b.title.length > e.b.title.length || (b.by && !e.b.by)) e.b = { ...b, by: b.by || e.b.by };
+    e.when.push({ d, s }); books.set(k, e);
+  }
+  const groups = subjectsUsed().map(sec => ({ sec, list: [...books.values()].filter(e => e.b.subject === sec.id) }));
+  const other = [...books.values()].filter(e => !e.b.subject);
+  if (other.length) groups.push({ sec: { id: "", title: "أخرى" }, list: other });
+  const when = w => `<a class="sk-chip" href="#d-${w.d.k}" data-day="${w.d.k}">${w.d.t}<small>${SLOTS[w.s.after].p}، ${esc(SCHEDULE.places[w.s.place].town || SCHEDULE.places[w.s.place].name)}</small></a>`;
+  return `<div class="sk-index">${groups.map((g, i) => `<section class="sk-ig" data-s="${g.sec.id}" style="--i:${i}" aria-labelledby="ig-${g.sec.id || "x"}">
+    <h3 id="ig-${g.sec.id || "x"}">${g.sec.title} <small>${counted(g.list.length, "book")}</small></h3>
+    <ul role="list">${g.list.map(e => { const h = bookHref(e.b), t = `${esc(e.b.title)}${e.b.by ? ` <small>${esc(e.b.by)}</small>` : ""}`;
+      return `<li data-s="${e.b.subject}"><span class="sk-it">${h ? `<a href="${h}">${t}</a>` : t}</span><span class="sk-iw">${e.when.map(when).join("")}</span></li>`; }).join("")}</ul></section>`).join("")}</div>`;
+}
+function skPlaces() {
+  return `<div class="sk-places">${Object.values(SCHEDULE.places).map((p, i) => {
+    const at = SCHEDULE.week.map(d => ({ d, ss: d.sessions.filter(s => s.place === p.k) })).filter(x => x.ss.length);
+    if (!at.length) return "";
+    return `<article class="sk-pl" style="--i:${i}"><p class="sk-pt">${ic("map-pin", 20)}<span><strong>${esc(p.name)}</strong>${p.town ? `<span>${esc(p.town)}</span>` : ""}</span></p>
+      ${p.note ? `<p class="sk-pn">${esc(p.note)}</p>` : ""}
+      <ul role="list">${at.map(x => `<li><a href="#d-${x.d.k}" data-day="${x.d.k}">${x.d.t}</a> ${x.ss.map(s => SLOTS[s.after].t).join(" و")}</li>`).join("")}</ul></article>`;
+  }).join("")}</div>`;
+}
+function skStatus() {
+  const tg = SCHEDULE.live ? `<a class="btn${SCHEDULE.status === "active" ? " brass" : ""}" href="${esc(SCHEDULE.live)}" target="_blank" rel="noopener">${brand("telegram", 18)} قناة الشيخ</a>` : "";
+  return SCHEDULE.status === "active"
+    ? `<div class="sk-status live" role="note"><span class="sk-dot" aria-hidden="true"></span><div><strong>${esc(SCHEDULE.notice || "الدروس قائمة")}</strong><p>تُبث الدروس مباشرة على قناة الشيخ في تيليجرام.</p></div>${tg}</div>`
+    : `<div class="sk-status paused" role="note"><span class="sk-stamp" aria-hidden="true">معلّقة</span><div><strong>${esc(SCHEDULE.notice || "الدروس معلّقة في الفترة الحالية.")}</strong>
+      <p>هذا جدول الدروس المعتاد. يُعلَن استئناف الدروس في قناة الشيخ، وتُبث منها مباشرة.</p></div>${tg}</div>`;
+}
+/* the home page block: the status and today's lessons (filled in by js/schedule.js), a link to the whole week */
+export function scheduleTeaser() {
+  const towns = [...new Set(Object.values(SCHEDULE.places).filter(p => SCHEDULE.week.some(d => d.sessions.some(s => s.place === p.k))).map(p => p.town).filter(Boolean))];
+  const days = slotDays().length;
+  return `<a class="sk-teaser${SCHEDULE.status === "paused" ? " paused" : ""}" href="${href.schedule()}">
+    <span class="sk-tz-ic" aria-hidden="true">${ic("calendar-days", 30)}</span>
+    <span class="sk-tz-b"><strong>${SCHEDULE.status === "paused" ? "الدروس معلّقة في الفترة الحالية" : "دروس هذا الأسبوع"}</strong>
+    <span class="sk-tz-l" data-sk-line>${counted(days, "day")} في الأسبوع، بعد ${SCHEDULE.slots.map(k => SLOTS[k].p).join(" و")}، في ${towns.map(townIn).join(" و")}.</span></span>
+    <span class="sk-tz-go">الجدول ${ic("chevron-left", 16)}</span></a>`;
 }
 function schedulePage() {
-  const c = crumbs([{ t: "جدول الدروس" }]), pin = state.ann.find(a => a.pin);
+  const c = crumbs([{ t: "جدول الدروس" }]);
+  const towns = [...new Set(Object.values(SCHEDULE.places).map(p => p.town).filter(Boolean))];
+  const all = slotDays().flatMap(d => d.sessions.flatMap(s => s.books.map(b => b.title)));
   return mkPage({
-    nav: "schedule", path: href.schedule(),
-    band: pageBand(c, `<span class="sec-ic" aria-hidden="true">${ic("calendar-days", 34)}</span>`, "جدول الدروس الأسبوعي",
-      `${esc(SCHEDULE.title)} ${esc(SCHEDULE.year)}، من ${esc(SCHEDULE.from)}. اضغط اسم الكتاب لفتح سلسلته، والرقم لآخر درس منه.`),
-    html: `<div class="sched-page">${scheduleTable()}</div>${pin ? `${head2("إعلان الجدول")}<div class="posters">${poster(pin, 0, true)}</div>` : ""}`,
-    title: withSite(`جدول الدروس الأسبوعي — ${SCHEDULE.title}`), description: clip(`مواعيد دروس ${NAME_FULL} الأسبوعية وأماكنها: ${SCHEDULE.items.map(x => x.book).join("، ")}.`, 200), jsonld: [c.ld],
+    nav: "schedule", path: href.schedule(), wire: { t: "schedule" }, bandCls: "band-sk",
+    band: pageBand(c, `<span class="sec-ic" aria-hidden="true">${ic("calendar-days", 34)}</span>`, "جدول الدروس",
+      `دروس الشيخ في الأسبوع وأماكنها في ${towns.map(townIn).join(" و")}. المواعيد بعد الصلوات، وبجانب كل مجلس وقت الأذان تقريبًا.`),
+    html: `${skStatus()}
+      <section class="sk-now" id="sk-now" aria-label="اليوم" hidden></section>
+      ${head2("الأسبوع")}${skFilter()}${skDays()}${skWeek()}
+      ${head2("الكتب في الجدول")}<p class="sk-intro">كل كتاب مرة واحدة، ومعه أيام قراءته. اسم الكتاب يفتح تسجيلاته في المكتبة إن وُجدت.</p>${skIndex()}
+      ${head2("أماكن الدروس")}${skPlaces()}
+      <p class="sk-foot">${ic("clock", 15)} أوقات الأذان محسوبة بتقويم أم القرى لموقع كل مسجد، وقد تختلف دقيقة أو دقيقتين.${SCHEDULE.checked ? ` آخر مراجعة للجدول: ${fmtDate(SCHEDULE.checked)}.` : ""}</p>`,
+    title: withSite("جدول الدروس الأسبوعي"),
+    description: clip(`مواعيد دروس ${NAME_FULL} في الأسبوع وأماكنها${SCHEDULE.status === "paused" ? " (الدروس معلّقة حاليًا)" : ""}: ${[...new Set(all)].join("، ")}.`, 200),
+    jsonld: [c.ld],
   });
 }
 
@@ -469,7 +548,7 @@ export function resolve(pathname, params = new URLSearchParams()) {
   else if (segs.length === 1 && a === "books") p = booksPage();
   else if (segs.length === 1 && a === "about") p = aboutPage();
   else if (segs.length === 1 && a === "announcements") p = announcementsPage();
-  else if (segs.length === 1 && a === "schedule" && SCHEDULE.items.length) p = schedulePage();
+  else if (segs.length === 1 && a === "schedule" && hasSchedule()) p = schedulePage();
   else if (segs.length === 1 && a === "tazkiyat" && hasDocs()) p = documentsPage();
   else if (segs.length === 1 && a === "contact") p = contactPage();
   else if (segs.length === 2 && a === "contact" && (b === "sent" || b === "error")) p = contactPage(b, params);
@@ -487,7 +566,7 @@ const navItems = () => {
   if (state.bio) items.push({ id: "about", t: "عن الشيخ", i: "book-marked", h: href.about() });
   return items;
 };
-const extraItems = () => [...(SCHEDULE.items.length ? [{ id: "schedule", t: "جدول الدروس", i: "calendar-days", h: href.schedule() }] : []), ...(state.ann.length ? [{ id: "announcements", t: "إعلانات الدروس", i: "calendar", h: href.announcements(), n: state.ann.length }] : []),
+const extraItems = () => [...(hasSchedule() ? [{ id: "schedule", t: "جدول الدروس", i: "calendar-days", h: href.schedule() }] : []), ...(state.ann.length ? [{ id: "announcements", t: "إعلانات الدروس", i: "calendar", h: href.announcements(), n: state.ann.length }] : []),
   ...(hasDocs() ? [{ id: "documents", t: "التزكيات والوصايا", i: "award", h: href.documents() }] : []), ...(CONTACT ? [{ id: "contact", t: "تواصل معنا", i: "mail", h: href.contact() }] : [])];
 const cur = (nav, id) => nav === id ? ' class="on" aria-current="page"' : "";
 export function chromeTop(nav) {
@@ -495,7 +574,7 @@ export function chromeTop(nav) {
   const drawerItems = [{ id: "home", t: "الرئيسية", i: "house", h: "/" }, { id: "library", t: "كل الأقسام", i: "layout-grid", h: href.library() }, { id: "search", t: "بحث", i: "search", h: href.search() }, ...extraItems(), ...items];
   return `<header class="top"><div class="wrap top-in">
     <a class="brand" href="/"><span class="mark" aria-hidden="true">${STAR}</span><span><strong>${NAME} <span class="hd">حفظه الله</span></strong><small>دروس وخطب ومجالس سرد</small><span class="sr-only">، الصفحة الرئيسية</span></span></a>
-    <nav class="nav" id="nav" aria-label="الأقسام"><a href="/" data-nav="home"${cur(nav, "home")}>الرئيسية</a>${items.map(x => `<a href="${x.h}" data-nav="${x.id}"${cur(nav, x.id)}>${x.t}</a>`).join("")}</nav>
+    <nav class="nav" id="nav" aria-label="الأقسام"><a href="/" data-nav="home"${cur(nav, "home")}>الرئيسية</a>${items.map(x => `<a href="${x.h}" data-nav="${x.id}"${cur(nav, x.id)}>${x.t}</a>`).join("")}${hasSchedule() ? `<a href="${href.schedule()}" data-nav="schedule"${cur(nav, "schedule")}>الجدول</a>` : ""}</nav>
     <a class="icon-btn" id="hsearch" href="${href.search()}" aria-label="بحث">${ic("search", 19)}</a>
     <button type="button" class="icon-btn" id="theme" aria-label="تبديل الوضع الليلي">${ic("moon", 19)}</button>
     <button type="button" class="icon-btn burger" id="burger" aria-label="القائمة" aria-expanded="false" aria-controls="drawer">${ic("menu", 21)}</button>
@@ -519,14 +598,14 @@ const dock = () => `<div class="dock" id="dock" hidden><div class="wrap dock-in"
 export function chromeBottom(nav) {
   const vis = navItems(), extra = ["khutab", "sard", "books"].map(id => vis.find(s => s.id === id)).filter(Boolean)[0];
   const items = [{ id: "home", t: "الرئيسية", i: "house", h: "/" }, { id: "library", t: "الأقسام", i: "layout-grid", h: href.library() }, { id: "search", t: "بحث", i: "search", h: href.search(), mid: true }];
-  if (SCHEDULE.items.length) items.push({ id: "schedule", t: "الجدول", i: "calendar-days", h: href.schedule() });
+  if (hasSchedule()) items.push({ id: "schedule", t: "الجدول", i: "calendar-days", h: href.schedule() });
   else if (extra) items.push({ id: extra.id, t: extra.t.replace("الدروس ", ""), i: extra.i, h: extra.h });
   return `${dock()}<nav class="bottom" id="bottom" aria-label="التنقل السريع">${items.map(x => `<a class="bn${x.mid ? " mid" : ""}" href="${x.h}" data-nav="${x.id}"${nav === x.id ? ' aria-current="page"' : ""}><span class="bn-i">${ic(x.i, x.mid ? 24 : 22)}</span><span>${x.t}</span></a>`).join("")}
     <a class="bn" href="#" role="button" data-nav="more" id="bn-more"><span class="bn-i">${ic("menu", 22)}</span><span>المزيد</span></a></nav>`;
 }
 /* Footer: a dark band like the header (star mark and name, the site's pages, the Sheikh's accounts, contact). */
 export const footer = () => {
-  const pages = [{ t: "كل الأقسام", h: href.library() }, ...(SCHEDULE.items.length ? [{ t: "جدول الدروس", h: href.schedule() }] : []), ...(state.ann.length ? [{ t: "إعلانات الدروس", h: href.announcements() }] : []),
+  const pages = [{ t: "كل الأقسام", h: href.library() }, ...(hasSchedule() ? [{ t: "جدول الدروس", h: href.schedule() }] : []), ...(state.ann.length ? [{ t: "إعلانات الدروس", h: href.announcements() }] : []),
     ...(state.bio ? [{ t: "عن الشيخ", h: href.about() }] : []), ...(hasDocs() ? [{ t: "التزكيات والوصايا", h: href.documents() }] : []), { t: "البحث", h: href.search() }];
   return `<footer class="foot band"><div class="wrap foot-in">
   <div class="foot-id">
