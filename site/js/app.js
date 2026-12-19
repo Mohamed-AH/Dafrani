@@ -1,5 +1,6 @@
 /* Browser app. Pages arrive pre-rendered (scripts/build.mjs); this script wires them up and handles client-side navigation. */
-import { CONTACT_MSG, counted, init, setAnnouncements, todayRiyadh, state, byId, seriesById, secById, ic, safeYt, safeUrl, cleanQuery, oneOf, hashToPath, href, dur, fullTitle, esc, NAME, PAGE, SECTIONS } from "./core.js";
+import { CONTACT_MSG, counted, init, setAnnouncements, setArticles, setSchedule, safeDecode, todayRiyadh, state, byId, seriesById, secById, ic, safeYt, safeUrl, cleanQuery, oneOf, hashToPath, href, dur, fullTitle, esc, NAME, PAGE, SECTIONS } from "./core.js";
+import { paintSchedule, wireSchedule } from "./schedule.js";
 import { resolve, searchResults, seriesInfo, seriesList, listenOrder, moreBtn, SERIES_PAGE, ogTitle, coverColor, speedLabel, SPEEDS } from "./views.js";
 
 const $ = s => document.querySelector(s);
@@ -57,7 +58,7 @@ function route(initial) {
   const hydrated = initial && app.dataset.route === p.path && p.status === 200;
   if (!hydrated) { app.innerHTML = p.html; app.dataset.route = p.path; applyMeta(p); }
   markNav(p.nav);
-  schedView();
+  paintSchedule(app);
   contactForm();
   wire(p, !initial);
   if (!initial) {
@@ -74,21 +75,18 @@ document.addEventListener("click", e => {
   if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
   if ((a.target && a.target !== "_self") || a.hasAttribute("download") || a.origin !== location.origin) return;
   if (a.getAttribute("href") === "#") return;
+  if (a.hash && a.pathname === location.pathname && a.search === location.search) {   // a place on this page (the schedule's days): scroll, no re-render
+    const t = document.getElementById(safeDecode(a.hash.slice(1))); if (!t) return;
+    e.preventDefault(); history.replaceState(null, "", a.hash);
+    t.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+    const h = t.querySelector("h2,h3") || t; h.setAttribute("tabindex", "-1"); h.focus({ preventScroll: true });
+    return;
+  }
   if (!a.pathname.endsWith("/")) return;                      // files (.pdf, .json …) and the 404 page: normal navigation
   e.preventDefault();
   if (a.href === location.href) { scrollTo(0, 0); return; }
   go(a.pathname + a.search);
 });
-
-/* Weekly schedule: «جديد» comes down when its date passes; on phones the visitor picks cards or a table (remembered) */
-function schedView(v) {
-  if (v) store.set("schedView", v); else v = store.get("schedView", "cards") === "table" ? "table" : "cards";
-  const day = todayRiyadh();
-  app.querySelectorAll(".sc-new[data-until]").forEach(b => { if (b.dataset.until < day) b.remove(); });
-  app.querySelectorAll(".sched-w").forEach(w => w.classList.toggle("as-table", v === "table"));
-  app.querySelectorAll(".sv button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.sv === v)));
-}
-app.addEventListener("click", e => { const b = e.target.closest(".sv button[data-sv]"); if (b) schedView(b.dataset.sv === "table" ? "table" : "cards"); });
 
 /* ───────── Per-page behaviour ───────── */
 function wire(p, byNavigation) {
@@ -97,6 +95,8 @@ function wire(p, byNavigation) {
   else if (w.t === "series") wireSeries(w.id);
   else if (w.t === "search") wireSearch();
   else if (w.t === "lesson") wireLesson(w, byNavigation);
+  else if (w.t === "article") wireArticle();
+  else if (w.t === "schedule") wireSchedule(app);
 }
 
 function wireHome() {
@@ -171,6 +171,11 @@ function wireSearch() {
   pills($("#secs"), s => { st.sec = oneOf(s, SECIDS); st.shown = PAGE; paint(); });
   paint();
   if (!st.q && !st.sec && matchMedia("(max-width:900px)").matches) q.focus({ preventScroll: true });
+}
+
+function wireArticle() {
+  $("#share")?.addEventListener("click", e => { navigator.clipboard?.writeText(location.href); e.currentTarget.innerHTML = ic("check", 17) + " تم النسخ"; });
+  $("#print")?.addEventListener("click", () => print());
 }
 
 function wireLesson(w, byNavigation) {
@@ -409,10 +414,18 @@ paintTheme();
 /* ───────── Boot ───────── */
 const getJSON = u => fetch(u).then(r => r.ok ? r.json() : null).catch(() => null);
 const hasBio = !!document.querySelector('a[href="/about/"]');   // the build links /about/ only when data/bio.json exists: no 404 request while the bio is dormant
-Promise.all([getJSON("/catalogue.json"), getJSON("/data/library.json"), hasBio ? getJSON("/data/bio.json") : null, getJSON("/data/announcements.json")]).then(([cat, lib, bio, ann]) => {
+const hasArticles = !!document.querySelector('a[href="/articles/"]');   // likewise /articles/ when data/articles.json has articles
+const hasSched = !!document.querySelector('a[href="/schedule/"]');   // likewise /schedule/ is linked only when there is a timetable
+/* the schedule's own file is small: paint today and the adhan times as soon as it arrives, without waiting for the library */
+const schedJSON = hasSched ? getJSON("/data/schedule.json") : Promise.resolve(null);
+schedJSON.then(j => { if (!j || state.DB) return; setSchedule(j); paintSchedule(app); wireSchedule(app); });
+setInterval(() => { if (app.querySelector("#sk-now, [data-sk-line]")) paintSchedule(app); }, 60e3);   // keeps «الآن» and «بعد …» true
+Promise.all([getJSON("/catalogue.json"), getJSON("/data/library.json"), hasBio ? getJSON("/data/bio.json") : null, getJSON("/data/announcements.json"), hasArticles ? getJSON("/data/articles.json") : null, schedJSON]).then(([cat, lib, bio, ann, arts, sched]) => {
   if (!cat) throw new Error("no catalogue");
   init(cat, lib || {}, bio);
   setAnnouncements(ann);
+  setArticles(arts);
+  setSchedule(sched);
   const legacy = () => { if (location.hash.startsWith("#/")) { history.replaceState(null, "", hashToPath(location.hash)); return true; } return false; };   // old shared links (#/watch/ID …)
   legacy();
   addEventListener("hashchange", () => { if (legacy()) route(false); });
