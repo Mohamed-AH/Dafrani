@@ -52,8 +52,8 @@ export const COVER_PALETTE = ["#1d3b3d", "#9c3a1c", "#5b4a14", "#3d2f4f", "#2447
 export const PAGE = 60;
 
 /* ───────── Data (filled by init) ─────────  lookup tables have no prototype: "__proto__" is not an id */
-export const state = { DB: null, bio: null, ann: [] };
-export const byId = Object.create(null), seriesById = Object.create(null), secById = Object.create(null);
+export const state = { DB: null, bio: null, ann: [], articles: [] };
+export const byId = Object.create(null), seriesById = Object.create(null), secById = Object.create(null), articleById = Object.create(null);
 
 /* Make our own R2 copy (tools/mirror_media.py -> data/media.json) the primary link and keep the original as src_alt / url_alt.
    The build applies this once and writes the merged library to dist/, so browsers never download the (large) manifest. */
@@ -114,6 +114,39 @@ export function init(cat, lib = {}, bio = null, media = null) {
   return DB;
 }
 
+/* ───────── Articles ─────────  site/data/articles.json (tools/build_articles.py, from data/articles/*.txt): { articles: [{ id, title, body, source?, hd? }] }.
+   Whitelisted and length-capped; the body is plain text, one paragraph per line, with three markers (parseBody). Nothing here is HTML. */
+const ACLIP = (v, n) => String(v ?? "").replace(/\r\n?/g, "\n").replace(/[\u0000-\u0009\u000b-\u001f\u007f\u200e\u200f\u202a-\u202e\u2066-\u2069]/g, "").trim().slice(0, n);
+export function setArticles(raw) {
+  const given = raw && typeof raw === "object" && Array.isArray(raw.articles) ? raw.articles : [], seen = new Set();
+  state.articles = [];
+  for (const k of Object.keys(articleById)) delete articleById[k];
+  for (const x of given) {
+    if (!x || typeof x !== "object" || !/^[a-z0-9][a-z0-9-]{1,59}$/.test(String(x.id)) || seen.has(x.id)) continue;
+    const title = ACLIP(x.title, 250).replace(/\n/g, " "), body = ACLIP(x.body, 40000);
+    if (!title || !body) continue;
+    seen.add(x.id);
+    const hd = /^1[34]\d{2}-(?:[1-9]|1[0-2])-(?:[1-9]|[12]\d|30)$/.test(String(x.hd)) ? String(x.hd) : "";
+    const a = { id: String(x.id), title, body, ...(hd ? { hd } : {}), ...(/^https:\/\/dafrani\.net\//.test(String(x.source)) ? { source: String(x.source) } : {}) };
+    state.articles.push(a); articleById[a.id] = a;
+  }
+  return state.articles;
+}
+/* body text -> blocks: one line = one paragraph; "## " a sub-heading; "**…**" a bold line; "| " a line of verse (consecutive lines join one poem) */
+export function parseBody(text) {
+  const out = [];
+  for (const raw of String(text ?? "").split("\n")) {
+    const line = raw.trim(); if (!line) continue;
+    let m;
+    if ((m = /^\|\s?(.*)$/.exec(line))) { const last = out[out.length - 1]; if (last && last.t === "verse") last.lines.push(m[1]); else out.push({ t: "verse", lines: [m[1]] }); }
+    else if ((m = /^##\s+(.+)$/.exec(line))) out.push({ t: "h", text: m[1] });
+    else if ((m = /^\*\*(.+)\*\*$/.exec(line))) out.push({ t: "b", text: m[1] });
+    else out.push({ t: "p", text: line });
+  }
+  return out;
+}
+export const articleText = a => parseBody(a.body).map(b => b.t === "verse" ? b.lines.join(" ") : b.text).join(" ");
+
 /* ───────── Helpers ───────── */
 export const ic = (n, s = 20, cls = "") => `<svg class="ic ${cls}" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${ICONS[n] || ""}</svg>`;
 /* An account's icon: a filled brand mark, or a Lucide icon for the rest. */
@@ -132,7 +165,7 @@ export const fmtNum = n => nf.format(n);
 export const NOUNS = {
   lesson: ["درس واحد", "درسان", "دروس", "درسًا", "درس"], series: ["سلسلة واحدة", "سلسلتان", "سلاسل", "سلسلة", "سلسلة"],
   result: ["نتيجة واحدة", "نتيجتان", "نتائج", "نتيجة", "نتيجة"], hour: ["ساعة واحدة", "ساعتان", "ساعات", "ساعة", "ساعة"],
-  item: ["مادة واحدة", "مادتان", "مواد", "مادة", "مادة"], book: ["كتاب واحد", "كتابان", "كتب", "كتابًا", "كتاب"],
+  item: ["مادة واحدة", "مادتان", "مواد", "مادة", "مادة"], article: ["مقالة واحدة", "مقالتان", "مقالات", "مقالةً", "مقالة"], book: ["كتاب واحد", "كتابان", "كتب", "كتابًا", "كتاب"],
   minute: ["دقيقة واحدة", "دقيقتان", "دقائق", "دقيقة", "دقيقة"], day: ["يوم واحد", "يومان", "أيام", "يومًا", "يوم"], sitting: ["مجلس واحد", "مجلسان", "مجالس", "مجلسًا", "مجلس"],
 };
 export const counted = (n, noun) => {
@@ -151,6 +184,7 @@ const HM = ["محرم", "صفر", "ربيع الأول", "ربيع الآخر", 
 const fmtHijri = hd => { const [y, m, d] = hd.split("-").map(Number); return [d ? fmtNum(d) : "", m ? HM[m - 1] : "", fmtNum(y), "هـ"].filter(Boolean).join(" "); };
 export const ldate = l => l.hd ? fmtHijri(l.hd) : l.date ? (l.pd ? "تاريخ النشر: " : "") + fmtDate(l.date) : "";   // pd: a re-post, the date is the post's (owner 2026-12-17)
 const dayOf = l => l.hd ? fmtHijri(l.hd) : l.date ? fmtDate(l.date) : "";
+export { fmtHijri };
 export const fmtYear = d => d ? hijriYear.format(at(d)).replace(/\s*هـ$/, "") : "";
 export const dur = s => { if (!s) return ""; const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = s % 60;
   return (h ? h + ":" + String(m).padStart(2, "0") : m) + ":" + String(x).padStart(2, "0"); };
@@ -202,7 +236,7 @@ export const isFlat = secId => seriesIn(secId).length === 1;   // a section with
 
 /* ───────── URLs (real paths, root-relative) ───────── */
 export const href = {
-  schedule: () => "/schedule/", home: () => "/", library: () => "/library/", books: () => "/books/", about: () => "/about/", announcements: () => "/announcements/", documents: () => "/tazkiyat/", contact: () => "/contact/",
+  schedule: () => "/schedule/", articles: () => "/articles/", article: id => `/article/${encodeURIComponent(id)}/`, home: () => "/", library: () => "/library/", books: () => "/books/", about: () => "/about/", announcements: () => "/announcements/", documents: () => "/tazkiyat/", contact: () => "/contact/",
   series: id => `/series/${encodeURIComponent(id)}/`,
   lesson: id => `/lesson/${encodeURIComponent(id)}/`,
   search: (qs = "") => "/search/" + qs,

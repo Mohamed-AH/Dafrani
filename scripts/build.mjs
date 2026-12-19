@@ -4,7 +4,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { init, setAnnouncements, applyMedia, mergeLibraries, state, SITE, OFFICIAL_NAME, SHORT_NAME, byId, seriesById, SECTIONS, secById, isFlat, href, setSchedule, hasSchedule, hasDocs, CONTACT } from "../site/js/core.js";
+import { init, setAnnouncements, setArticles, applyMedia, mergeLibraries, state, SITE, OFFICIAL_NAME, SHORT_NAME, byId, seriesById, SECTIONS, secById, isFlat, href, setSchedule, hasSchedule, hasDocs, CONTACT } from "../site/js/core.js";
 import { resolve, notFoundPage, chromeTop, chromeBottom, footer, headHtml } from "../site/js/views.js";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -14,7 +14,7 @@ const readJSON = (f, optional = false) => { try { return JSON.parse(fs.readFileS
 const t0 = Date.now();
 /* MEDIA_JSON=<file>: build with another media manifest (tests/player_check.mjs uses tests/fixtures/media.json) */
 const MEDIA = process.env.MEDIA_JSON ? JSON.parse(fs.readFileSync(path.resolve(process.env.MEDIA_JSON), "utf8")) : readJSON("data/media.json", true);
-const ALL = mergeLibraries(readJSON("data/library.json", true));   // tools/import_telegram.py writes it from the three channel exports
+const ALL = mergeLibraries(readJSON("data/library.json", true), readJSON("data/books.json", true));   // library.json: tools/import_telegram.py, from the three channel exports; books.json: the Sheikh's printed books (dafrani.net)
 /* Once data/media.json exists, only hosted lessons are published: a lesson with no file there, and a series with none hosted,
    wait until tools/fetch_audio.py has copied its audio to R2. Before that (no media.json) every lesson is published and links
    to its Telegram post. SHOW_UNHOSTED=1 keeps them all; MEDIA_JSON test builds keep all. */
@@ -24,10 +24,11 @@ if (hosted) console.log(`${(ALL.lessons || []).length - LIB.lessons.length} less
 init(readJSON("catalogue.json"), LIB, readJSON("data/bio.json", true), MEDIA);
 const DB = state.DB;
 setAnnouncements(readJSON("data/announcements.json", true));   // posters whose end date has passed are left out
+setArticles(readJSON("data/articles.json", true));   // tools/build_articles.py, from data/articles/*.txt
 setSchedule(readJSON("data/schedule.json", true));   // the weekly timetable: no file (or no lessons in it), no /schedule/ page
 
 fs.rmSync(OUT, { recursive: true, force: true });
-fs.cpSync(SRC, OUT, { recursive: true, filter: s => !/[\\/]shell\.html$/.test(s) && !/[\\/]data[\\/]media\.json$/.test(s) });   // the manifest stays out of dist: the merged library below carries the mirrored links
+fs.cpSync(SRC, OUT, { recursive: true, filter: s => !/[\\/]shell\.html$/.test(s) && !/[\\/]data[\\/](media|books)\.json$/.test(s) });   // the manifest stays out of dist: the merged library below carries the mirrored links
 
 const shell = fs.readFileSync(path.join(SRC, "shell.html"), "utf8");
 const fill = (tpl, map) => tpl.replace(/\{\{(\w+)\}\}/g, (_, k) => map[k]);   // single pass: page content is never re-scanned for placeholders
@@ -43,6 +44,7 @@ write("data/library.json", JSON.stringify(applyMedia(LIB, MEDIA)));   // the one
 /* routes */
 const routes = ["/", "/library/", "/search/"];
 if (DB.books.length) routes.push("/books/");
+if (state.articles.length) routes.push(href.articles(), ...state.articles.map(a => href.article(a.id)));
 if (state.bio) routes.push("/about/");
 if (state.ann.length) routes.push("/announcements/");   // no page (and no sitemap entry) while there are no posters
 if (hasDocs()) routes.push("/tazkiyat/");
