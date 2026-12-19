@@ -166,6 +166,7 @@ export const NOUNS = {
   lesson: ["درس واحد", "درسان", "دروس", "درسًا", "درس"], series: ["سلسلة واحدة", "سلسلتان", "سلاسل", "سلسلة", "سلسلة"],
   result: ["نتيجة واحدة", "نتيجتان", "نتائج", "نتيجة", "نتيجة"], hour: ["ساعة واحدة", "ساعتان", "ساعات", "ساعة", "ساعة"],
   item: ["مادة واحدة", "مادتان", "مواد", "مادة", "مادة"], article: ["مقالة واحدة", "مقالتان", "مقالات", "مقالةً", "مقالة"], book: ["كتاب واحد", "كتابان", "كتب", "كتابًا", "كتاب"],
+  minute: ["دقيقة واحدة", "دقيقتان", "دقائق", "دقيقة", "دقيقة"], day: ["يوم واحد", "يومان", "أيام", "يومًا", "يوم"], sitting: ["مجلس واحد", "مجلسان", "مجالس", "مجلسًا", "مجلس"],
 };
 export const counted = (n, noun) => {
   const [one, two, few, many, sing] = NOUNS[noun], r = n % 100;
@@ -243,9 +244,41 @@ export const href = {
 };
 export { seriesIn };
 
-/* The weekly lesson schedule (from the team's «جدول…» poster, when there is one). day: 0 = Saturday … 6 = Friday, -1 = daily;
-   series: the series on the site; match: picks one mosque's lessons inside a shared series. Empty: no schedule page. */
-export const SCHEDULE = { title: "", year: "", from: "", items: [] };
+/* ───────── The weekly lesson schedule (site/data/schedule.json, see its "_help") ─────────
+   Days run Saturday to Friday, as the Sheikh's own timetable does. A lesson is set by prayer («بعد العصر»), not by the clock. */
+export const DAYS = [
+  { k: "sat", t: "السبت", js: 6 }, { k: "sun", t: "الأحد", js: 0 }, { k: "mon", t: "الاثنين", js: 1 }, { k: "tue", t: "الثلاثاء", js: 2 },
+  { k: "wed", t: "الأربعاء", js: 3 }, { k: "thu", t: "الخميس", js: 4 }, { k: "fri", t: "الجمعة", js: 5 },
+];
+export const SLOTS = { fajr: { t: "بعد الفجر", p: "الفجر" }, dhuhr: { t: "بعد الظهر", p: "الظهر" }, asr: { t: "بعد العصر", p: "العصر" }, maghrib: { t: "بعد المغرب", p: "المغرب" }, isha: { t: "بعد العشاء", p: "العشاء" } };
+export const SCHEDULE = { status: "", notice: "", live: "", checked: "", places: Object.create(null), week: [], slots: [] };
+const str = (v, n = 160) => typeof v === "string" ? v.replace(/[\u0000-\u001F\u007F]/g, " ").trim().slice(0, n) : "";
+/* Reads schedule.json; anything malformed is left out rather than shown wrong. */
+export function setSchedule(j) {
+  const o = j && typeof j === "object" ? j : {}, places = Object.create(null);
+  for (const [k, p] of Object.entries(o.places && typeof o.places === "object" ? o.places : {})) {
+    if (!/^[a-z0-9_-]{1,30}$/.test(k) || !p || !str(p.name)) continue;
+    const num = (v, lo, hi) => typeof v === "number" && v >= lo && v <= hi ? v : null;
+    places[k] = { k, name: str(p.name, 80), town: str(p.town, 60), note: str(p.note, 80), lat: num(p.lat, -90, 90), lng: num(p.lng, -180, 180) };
+  }
+  const byDay = new Map((Array.isArray(o.week) ? o.week : []).filter(d => d && DAYS.some(x => x.k === d.day)).map(d => [d.day, d]));
+  const week = DAYS.map(d => ({ ...d, sessions: (Array.isArray(byDay.get(d.k)?.sessions) ? byDay.get(d.k).sessions : [])
+    .filter(s => s && SLOTS[s.after] && places[s.place] && Array.isArray(s.books))
+    .map(s => ({ after: s.after, place: s.place, books: s.books.filter(b => b && str(b.title)).map(b => ({
+      title: str(b.title), by: str(b.by, 80), subject: SECTIONS.some(x => x.id === b.subject) ? b.subject : "",
+      series: typeof b.series === "string" && /^[\w-]{1,40}$/.test(b.series) ? b.series : "", q: cleanQuery(b.q || "") })) }))
+    .filter(s => s.books.length)
+    .sort((a, b) => Object.keys(SLOTS).indexOf(a.after) - Object.keys(SLOTS).indexOf(b.after)) }));
+  Object.assign(SCHEDULE, {
+    status: o.status === "active" ? "active" : "paused", notice: str(o.notice, 240),
+    live: safeUrl(o.live) === "#" ? "" : safeUrl(o.live), checked: /^\d{4}-\d\d-\d\d$/.test(o.checked || "") ? o.checked : "",
+    places, week, slots: Object.keys(SLOTS).filter(k => week.some(d => d.sessions.some(s => s.after === k))),
+  });
+  return SCHEDULE;
+}
+/* a town after «في»: «في أبي عريش» */
+export const townIn = t => String(t).replace(/^أبو\s/, "أبي ");
+export const hasSchedule = () => SCHEDULE.week.some(d => d.sessions.length > 0);
 
 /* Scholars' recommendations and written advice (files in site/docs/), when the team supplies them. Empty: no page. */
 export const DOCS = { tazkiyat: [], wasaya: [] };

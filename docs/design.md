@@ -21,3 +21,9 @@ the rubric), and the zigzag bands painted on the traditional huts of Tihama and 
   in order. Nothing moves for visitors who ask for reduced motion.
 - **Mark:** a Tihama hut with its zigzag band and a red diamond above it (`STAR` in `site/js/core.js`; icons and the link
   preview image come from `tools/make_icons.py` and `tools/make_og.py`).
+- **Schedule (/schedule/):** a copyist's timetable. On wide screens the days run down the margin in Katibeh and the
+  prayers across the top (بعد العصر، بعد المغرب، بعد العشاء, each with a small sun-and-horizon mark), the books in
+  red-numbered naskh lines; on phones each day is a card under a sticky strip of the seven days. While lessons are
+  suspended a rubric seal «معلّقة» is pressed onto the notice. Today has a rubric bar; while lessons run, the next sitting
+  gets a saffron frame and the panel «اليوم» says how long until it. Adhan times are worked out on the device for each
+  mosque (`site/js/prayer.js`, Umm al-Qura), so the page never goes stale between deploys.

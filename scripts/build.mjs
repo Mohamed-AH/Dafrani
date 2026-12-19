@@ -4,7 +4,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { init, setAnnouncements, setArticles, applyMedia, mergeLibraries, state, SITE, OFFICIAL_NAME, SHORT_NAME, byId, seriesById, SECTIONS, secById, isFlat, href, SCHEDULE, hasDocs, CONTACT } from "../site/js/core.js";
+import { init, setAnnouncements, setArticles, applyMedia, mergeLibraries, state, SITE, OFFICIAL_NAME, SHORT_NAME, byId, seriesById, SECTIONS, secById, isFlat, href, setSchedule, hasSchedule, hasDocs, CONTACT } from "../site/js/core.js";
 import { resolve, notFoundPage, chromeTop, chromeBottom, footer, headHtml } from "../site/js/views.js";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -25,6 +25,7 @@ init(readJSON("catalogue.json"), LIB, readJSON("data/bio.json", true), MEDIA);
 const DB = state.DB;
 setAnnouncements(readJSON("data/announcements.json", true));   // posters whose end date has passed are left out
 setArticles(readJSON("data/articles.json", true));   // tools/build_articles.py, from data/articles/*.txt
+setSchedule(readJSON("data/schedule.json", true));   // the weekly timetable: no file (or no lessons in it), no /schedule/ page
 
 fs.rmSync(OUT, { recursive: true, force: true });
 fs.cpSync(SRC, OUT, { recursive: true, filter: s => !/[\\/]shell\.html$/.test(s) && !/[\\/]data[\\/](media|books)\.json$/.test(s) });   // the manifest stays out of dist: the merged library below carries the mirrored links
@@ -48,7 +49,7 @@ if (state.bio) routes.push("/about/");
 if (state.ann.length) routes.push("/announcements/");   // no page (and no sitemap entry) while there are no posters
 if (hasDocs()) routes.push("/tazkiyat/");
 if (CONTACT) routes.push("/contact/", "/contact/sent/", "/contact/error/");
-if (SCHEDULE.items.length) routes.push("/schedule/");
+if (hasSchedule()) routes.push("/schedule/");
 for (const s of SECTIONS) if (s.id !== "books" && !isFlat(s.id) && DB.series.some(x => x.sec === s.id)) routes.push(`/section/${s.id}/`);
 for (const s of DB.series) routes.push(href.series(s.id));
 for (const l of DB.lessons) routes.push(href.lesson(l.id));

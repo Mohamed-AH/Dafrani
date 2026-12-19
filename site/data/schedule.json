@@ -1,0 +1,94 @@
+{
+  "_help": [
+    "The weekly lesson schedule shown on /schedule/ and on the home page. Edit this file only; the layout reads it.",
+    "status: \"active\" (lessons are running: the page shows the next lesson and a countdown) or \"paused\" (all lessons suspended: the page shows notice and the usual timetable).",
+    "notice: the line shown at the top (leave \"\" for none). checked: the date the timetable was last compared with its source (YYYY-MM-DD).",
+    "places: one entry per mosque; lat/lng give the adhan times shown beside «بعد العصر» etc.",
+    "week: one entry per day (sat sun mon tue wed thu fri). A day with \"sessions\": [] shows «لا دروس».",
+    "session: after = asr | maghrib | isha | fajr | dhuhr; place = a key of places; books in the order they are read.",
+    "book: title (required); by = author, shown smaller; subject = tafsir | hadith | aqeedah | fiqh | ulum;",
+    "      series = a series id on this site (its recordings), or q = search words for the recordings. Leave both out when the site has none."
+  ],
+  "status": "paused",
+  "notice": "جميع الدروس معلّقة في الفترة الحالية.",
+  "live": "https://t.me/ebrahimdafrani",
+  "source": "https://dafrani.net/schedule",
+  "checked": "2026-12-19",
+  "places": {
+    "fattah": { "name": "مسجد الفتاح", "town": "ضمد", "note": "مسجد الشيخ", "lat": 17.10, "lng": 42.78 },
+    "darsi": { "name": "جامع الدرسي", "town": "صبيا", "lat": 17.15, "lng": 42.63 },
+    "khair": { "name": "جامع الخير", "town": "أبو عريش", "lat": 16.97, "lng": 42.83 }
+  },
+  "week": [
+    { "day": "sat", "sessions": [
+      { "after": "asr", "place": "fattah", "books": [
+        { "title": "شرح سبل السلام", "by": "للصنعاني", "subject": "hadith", "series": "d2576" },
+        { "title": "الرحلة في طلب الحديث", "by": "للخطيب", "subject": "ulum", "series": "d365" },
+        { "title": "شرف أصحاب الحديث", "by": "للخطيب", "subject": "ulum", "series": "d1475" },
+        { "title": "العوامل المائة في النحو", "subject": "ulum", "series": "d4469" },
+        { "title": "الأسئلة والأجوبة في المناهج", "by": "للشيخ الفوزان", "subject": "aqeedah", "series": "d96" }
+      ] },
+      { "after": "maghrib", "place": "fattah", "books": [
+        { "title": "تفسير ابن كثير", "subject": "tafsir", "series": "d3133" },
+        { "title": "شرح الطحاوية", "subject": "aqeedah", "series": "d5520" },
+        { "title": "شرح قطر الندى", "subject": "ulum" },
+        { "title": "تأسيس الأحكام", "subject": "hadith" }
+      ] },
+      { "after": "isha", "place": "darsi", "books": [
+        { "title": "شرح البخاري", "subject": "hadith", "series": "d8076" },
+        { "title": "صحيح مسلم", "subject": "hadith", "q": "صحيح مسلم" },
+        { "title": "سنن الترمذي", "subject": "hadith", "series": "d4913" },
+        { "title": "سنن أبي داود", "subject": "hadith", "series": "d669" },
+        { "title": "شرح عدة الباحث في أحكام التوارث", "subject": "fiqh", "series": "d274" }
+      ] }
+    ] },
+    { "day": "sun", "sessions": [
+      { "after": "asr", "place": "fattah", "books": [
+        { "title": "تفسير القرطبي", "subject": "tafsir" },
+        { "title": "نيل الأوطار", "subject": "hadith", "q": "نيل الأوطار" },
+        { "title": "التوحيد لابن خزيمة", "subject": "aqeedah", "series": "d1607" }
+      ] },
+      { "after": "isha", "place": "fattah", "books": [
+        { "title": "شرح سنن الترمذي", "subject": "hadith", "series": "d4913" },
+        { "title": "سنن النسائي", "subject": "hadith", "series": "d8834" }
+      ] }
+    ] },
+    { "day": "mon", "sessions": [
+      { "after": "isha", "place": "fattah", "books": [
+        { "title": "شرح صحيح البخاري", "subject": "hadith", "series": "d8076" },
+        { "title": "إرواء الغليل في تخريج أحاديث منار السبيل", "subject": "hadith", "series": "d4187" }
+      ] }
+    ] },
+    { "day": "tue", "sessions": [
+      { "after": "asr", "place": "fattah", "books": [
+        { "title": "تفسير البغوي", "subject": "tafsir" },
+        { "title": "نيل الأوطار", "subject": "hadith", "q": "نيل الأوطار" },
+        { "title": "التوحيد لابن خزيمة", "subject": "aqeedah", "series": "d1607" },
+        { "title": "فتح المجيد شرح كتاب التوحيد", "subject": "aqeedah", "q": "فتح المجيد" }
+      ] },
+      { "after": "isha", "place": "fattah", "books": [
+        { "title": "شرح سنن ابن ماجه", "subject": "hadith", "series": "d5724" }
+      ] }
+    ] },
+    { "day": "wed", "sessions": [
+      { "after": "asr", "place": "fattah", "books": [
+        { "title": "أضواء البيان", "by": "للشنقيطي", "subject": "tafsir", "series": "d7209" },
+        { "title": "نيل الأوطار", "subject": "hadith", "q": "نيل الأوطار" },
+        { "title": "التوحيد لابن خزيمة", "subject": "aqeedah", "series": "d1607" },
+        { "title": "جامع بيان العلم وفضله", "by": "لابن عبد البر", "subject": "ulum" }
+      ] },
+      { "after": "isha", "place": "fattah", "books": [
+        { "title": "شرح صحيح مسلم", "subject": "hadith", "q": "صحيح مسلم" }
+      ] }
+    ] },
+    { "day": "thu", "sessions": [] },
+    { "day": "fri", "sessions": [
+      { "after": "asr", "place": "khair", "books": [
+        { "title": "شرح أصول اعتقاد أهل السنة والجماعة", "by": "للالكائي", "subject": "aqeedah", "series": "d1032" },
+        { "title": "شرح صحيح البخاري", "subject": "hadith", "series": "d8076" },
+        { "title": "شرح سنن الدارمي", "subject": "hadith" },
+        { "title": "شرح البرهانية في الفرائض", "subject": "fiqh", "series": "d234" }
+      ] }
+    ] }
+  ]
+}
