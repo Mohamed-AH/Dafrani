@@ -611,12 +611,13 @@ const navItems = () => {
 };
 const extraItems = () => [...(hasSchedule() ? [{ id: "schedule", t: "جدول الدروس", i: "calendar-days", h: href.schedule() }] : []), ...(state.ann.length ? [{ id: "announcements", t: "إعلانات الدروس", i: "calendar", h: href.announcements(), n: state.ann.length }] : []),
   ...(hasDocs() ? [{ id: "documents", t: "التزكيات والوصايا", i: "award", h: href.documents() }] : []), ...(CONTACT ? [{ id: "contact", t: "تواصل معنا", i: "mail", h: href.contact() }] : [])];
+const SHORT_HEAD = "الشيخ إبراهيم ظفراني";   // the header on phones, where the full name would wrap into the buttons
 const cur = (nav, id) => nav === id ? ' class="on" aria-current="page"' : "";
 export function chromeTop(nav) {
   const items = navItems();
   const drawerItems = [{ id: "home", t: "الرئيسية", i: "house", h: "/" }, { id: "library", t: "كل الأقسام", i: "layout-grid", h: href.library() }, { id: "search", t: "بحث", i: "search", h: href.search() }, ...extraItems(), ...items];
   return `<header class="top"><div class="wrap top-in">
-    <a class="brand" href="/"><span class="mark" aria-hidden="true">${STAR}</span><span><strong>${NAME} <span class="hd">حفظه الله</span></strong><small>دروس وخطب ومجالس سرد</small><span class="sr-only">، الصفحة الرئيسية</span></span></a>
+    <a class="brand" href="/"><span class="mark" aria-hidden="true">${STAR}</span><span><strong><span class="nm-l">${NAME}</span><span class="nm-s">${SHORT_HEAD}</span> <span class="hd">حفظه الله</span></strong><small>دروس وخطب ومجالس سرد</small><span class="sr-only">، الصفحة الرئيسية</span></span></a>
     <nav class="nav" id="nav" aria-label="الأقسام"><a href="/" data-nav="home"${cur(nav, "home")}>الرئيسية</a>${items.map(x => `<a href="${x.h}" data-nav="${x.id}"${cur(nav, x.id)}>${x.t}</a>`).join("")}${hasSchedule() ? `<a href="${href.schedule()}" data-nav="schedule"${cur(nav, "schedule")}>الجدول</a>` : ""}</nav>
     <a class="icon-btn" id="hsearch" href="${href.search()}" aria-label="بحث">${ic("search", 19)}</a>
     <button type="button" class="icon-btn" id="theme" aria-label="تبديل الوضع الليلي">${ic("moon", 19)}</button>

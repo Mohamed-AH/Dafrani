@@ -407,7 +407,8 @@ addEventListener("keydown", e => {
 
 const root = document.documentElement, themeBtn = $("#theme");
 const isDark = () => root.dataset.theme !== "light";   // dark is the house style; light only when chosen
-const paintTheme = () => { themeBtn.innerHTML = ic(isDark() ? "sun" : "moon", 20); themeBtn.setAttribute("aria-label", isDark() ? "التبديل إلى الوضع النهاري" : "التبديل إلى الوضع الليلي"); };
+const paintTheme = () => { themeBtn.innerHTML = ic(isDark() ? "sun" : "moon", 20); themeBtn.setAttribute("aria-label", isDark() ? "التبديل إلى الوضع النهاري" : "التبديل إلى الوضع الليلي");
+  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", isDark() ? "#0b1a1c" : "#e7d8b4"); };   // the phone's status bar follows the header
 themeBtn.addEventListener("click", () => { root.dataset.theme = isDark() ? "light" : "dark"; try { localStorage.setItem("theme", root.dataset.theme); } catch {} paintTheme(); });
 paintTheme();
 
