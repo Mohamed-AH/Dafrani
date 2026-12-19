@@ -79,7 +79,7 @@ h1,h2,h3{font-weight:700;line-height:1.4}
 .icon-btn{position:relative;display:block;padding:0;width:40px;height:40px;flex:none;border:1px solid var(--night-line);border-radius:3px;background:transparent;color:var(--on-night);cursor:pointer;transition:border-color .2s,color .2s}
 .icon-btn:hover{border-color:var(--brass);color:var(--brass)}
 .icon-btn .ic{position:absolute;inset:0;margin:auto}
-@media(min-width:1360px){.nav{display:flex}.burger{display:none}.brand strong{white-space:nowrap}.brand small{display:none}}
+@media(min-width:1800px){.nav{display:flex}.burger{display:none}.brand strong{white-space:nowrap}.brand small{display:none}}
 
 /* ───────── Ink bands (hero, page headers, lesson player, footer) ───────── */
 .band{position:relative;background:var(--night);background-image:var(--lattice),radial-gradient(ellipse at 80% 0%,rgba(232,176,74,.12),transparent 55%),radial-gradient(ellipse at 0% 100%,rgba(228,87,46,.12),transparent 50%);color:var(--on-night)}
@@ -317,6 +317,28 @@ body.has-dock{padding-bottom:80px}
 .book-b p{color:var(--mute);font-size:15px}
 .book-b .note{color:var(--link);font-size:13.5px}
 .book-b .btns{margin:auto 0 0;padding-top:8px}
+/* ───────── Articles (/articles/, /article/<id>/) ───────── */
+.art-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));gap:16px}
+.art-row{display:flex;flex-direction:column;gap:8px;padding:18px 22px 18px 18px;background:var(--card);border:1px solid var(--line);border-inline-start:3px solid var(--rubric);border-radius:3px;animation:rise .55s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i,0)*40ms);transition:transform .2s,border-color .2s}
+.art-row:hover{transform:translateY(-2px);border-inline-start-color:var(--brass)}
+.ar-t{font:500 19px/1.6 var(--font)}
+.ar-l{color:var(--mute);font:400 16.5px/1.9 var(--book);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ar-d{display:inline-flex;align-items:center;gap:6px;color:var(--mute);font-size:13.5px}
+.page-h.art-h{font-size:clamp(30px,4.2vw,48px);line-height:1.35}
+.article{max-width:46em;margin:8px auto 0;font:400 20px/2.1 var(--book)}
+.article p{margin:0 0 1em;text-align:justify;text-justify:inter-word}
+.article p:first-child{text-align:center;color:var(--mute)}
+.article h2{margin:1.6em 0 .6em;font:400 30px/1.4 var(--display);color:var(--rubric)}
+.article .ab-b{font-weight:700;text-align:center}
+.article .verse{margin:1.2em auto 1.6em;padding:14px 22px;border-block:1px solid var(--line);background:var(--card);max-width:34em}
+.article .verse p{margin:0;text-align:center;line-height:2.2}
+.art-btns{max-width:46em;margin:28px auto 0}
+.art-nav{max-width:46em;margin:28px auto 0;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.art-nav a{display:flex;flex-direction:column;gap:4px;padding:14px 18px;background:var(--card);border:1px solid var(--line);border-radius:3px;line-height:1.6}
+.art-nav a:last-child{text-align:end}
+.art-nav small{color:var(--mute)}
+@media(max-width:640px){.article{font-size:18.5px}.article p{text-align:start}.art-nav{grid-template-columns:minmax(0,1fr)}.art-nav a:last-child{text-align:start}}
+@media print{.top,.bottom,.dock,.foot,.crumb,.sec-ic,.art-btns,.art-nav,.skip{display:none!important}.band{background:none!important;color:#000!important}.page-h,.lede{color:#000!important}.article{font-size:15pt;color:#000;max-width:none}.article .verse{background:none}}
 /* ───────── Scholars' recommendations and written advice (/tazkiyat/) ───────── */
 .docs{display:flex;flex-direction:column;gap:24px}
 .doc{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:28px;align-items:start;padding:22px;border-radius:3px;background:var(--card);border:1px solid var(--line);animation:rise .55s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i,0)*45ms);scroll-margin-top:90px}
