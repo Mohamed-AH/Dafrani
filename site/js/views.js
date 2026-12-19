@@ -3,7 +3,7 @@
 import {
   SITE, NAME, NAME_FULL, OFFICIAL_PRE, FULL_NAME, ROLE, OFFICIAL_NAME, YT_CHANNEL, TG_CHANNEL, LINKS, CONTACT_MSG, socials, SECTIONS, COVER, COVER_PALETTE, PAGE, MAXQ,
   state, byId, seriesById, secById, ic, esc, fmtNum, counted, fmtYear, ldate, dur, isoDur, hours, dg, cleanQuery, oneOf, safeUrl, safeYt, safeLang, safeDecode, jsonLd, norm,
-  DOCS, hasDocs, CONTACT, SCHEDULE, todayRiyadh, kindIcon, useLabel, label, mainTitle, fullTitle, secOfSeries, secOfLesson, seriesOrder, lang, thumb, STAR, match, sectionCount, visible, isFlat, seriesIn, href, fmtDate,
+  DOCS, hasDocs, CONTACT, SCHEDULE, articleById, parseBody, articleText, fmtHijri, todayRiyadh, kindIcon, useLabel, label, mainTitle, fullTitle, secOfSeries, secOfLesson, seriesOrder, lang, thumb, STAR, match, sectionCount, visible, isFlat, seriesIn, href, fmtDate,
 } from "./core.js";
 
 const OG_DEFAULT = SITE + "/og/default.png";
@@ -103,6 +103,7 @@ function home() {
   const fihris = `<ol class="fihris">${vis.map((s, i) => `<li style="--i:${i}"><a href="${href.section(s)}"><span class="fx">${fmtNum(i + 1)}</span><span class="ft">${s.title}<small>${s.desc}</small></span><span class="fd" aria-hidden="true"></span><span class="fn">${fmtNum(sectionCount(s.id))}</span></a></li>`).join("")}</ol>`;
   const html = `
     ${head2("الفهرس", more(href.library(), "كل الأقسام"))}${fihris}
+    ${state.articles.length ? `${head2("من مقالات الشيخ", more(href.articles(), `كل المقالات (${fmtNum(state.articles.length)})`))}${articleList(state.articles.slice(0, 4))}` : ""}
     ${SCHEDULE.items.length ? `${head2("جدول الدروس الأسبوعي", more(href.schedule(), "الجدول وإعلانه"))}${scheduleTable()}` : ""}
     ${state.ann.length ? `${head2("إعلانات الدروس", more(href.announcements(), "كل الإعلانات"))}<div class="posters strip">${state.ann.slice(0, 6).map((a, i) => poster(a, i)).join("")}</div>` : ""}
     ${hasDocs() ? `${head2("التزكيات والوصايا", more(href.documents(), "عرض الكل"))}<div class="posters strip">${docsHome()}</div>` : ""}
@@ -121,7 +122,7 @@ function home() {
   });
 }
 
-const pageBand = (c, icon, title, lede, extra = "") => band(`${icon}<div class="pb-t">${c.html}<h1 class="page-h">${title}</h1>${lede ? `<p class="lede">${lede}</p>` : ""}${extra}</div>`, "page-band");
+const pageBand = (c, icon, title, lede, extra = "", hcls = "") => band(`${icon}<div class="pb-t">${c.html}<h1 class="page-h${hcls ? " " + hcls : ""}">${title}</h1>${lede ? `<p class="lede">${lede}</p>` : ""}${extra}</div>`, "page-band");
 const secIcon = sec => `<span class="sec-ic" aria-hidden="true">${ic(sec.icon, 34)}</span>`;
 
 function library() {
@@ -297,24 +298,63 @@ function searchPage(params) {
   });
 }
 
+/* ───────── Articles (site/data/articles.json) ───────── */
+const adate = a => a.hd ? fmtHijri(a.hd) : "";
+const articleRow = (a, i = 0) => { const lead = clip(articleText(a).replace(/^بسم الله الرحمن الرحيم\s*/, ""), 150);
+  return `<a class="art-row" href="${href.article(a.id)}" style="--i:${Math.min(i, 16)}"><span class="ar-t">${esc(dg(a.title))}</span>
+    <span class="ar-l">${esc(lead)}</span>${adate(a) ? `<span class="ar-d">${ic("calendar", 14)} ${adate(a)}</span>` : ""}</a>`; };
+export const articleList = list => `<div class="art-list">${list.map(articleRow).join("")}</div>`;
+const blocks = a => parseBody(a.body).map(b => b.t === "h" ? `<h2>${esc(b.text)}</h2>` : b.t === "b" ? `<p class="ab-b">${esc(b.text)}</p>`
+  : b.t === "verse" ? `<div class="verse">${b.lines.map(l => `<p>${esc(l)}</p>`).join("")}</div>` : `<p>${esc(b.text)}</p>`).join("");
+
+function articlesPage() {
+  const list = state.articles; if (!list.length) return null;
+  const c = crumbs([{ t: "المقالات" }]);
+  return mkPage({
+    nav: "articles", path: href.articles(),
+    band: pageBand(c, `<span class="sec-ic" aria-hidden="true">${ic("scroll-text", 34)}</span>`, "المقالات", `مقالات الشيخ ورسائله المكتوبة — ${counted(list.length, "article")}`),
+    html: articleList(list),
+    title: withSite(`المقالات — ${counted(list.length, "article")}`), description: clip(`مقالات ${NAME_FULL} ورسائله المكتوبة: ${list.slice(0, 4).map(a => a.title).join("، ")}.`, 200), jsonld: [c.ld],
+  });
+}
+
+function articlePage(id) {
+  const a = articleById[id]; if (!a) return null;
+  const list = state.articles, i = list.indexOf(a), prev = list[i - 1], next = list[i + 1];
+  const c = crumbs([{ t: "المقالات", h: href.articles() }, { t: a.title }]);
+  const desc = clip(articleText(a).replace(/^بسم الله الرحمن الرحيم\s*/, ""), 180);
+  const html = `<article class="article">${blocks(a)}</article>
+    <div class="btns art-btns"><button type="button" class="btn" id="share">${ic("link", 17)} نسخ الرابط</button><button type="button" class="btn" id="print">${ic("file-text", 17)} طباعة</button>
+      ${a.source ? `<a class="btn" href="${esc(safeUrl(a.source))}" target="_blank" rel="noopener">${ic("external-link", 17)} المقالة على dafrani.net</a>` : ""}</div>
+    ${prev || next ? `<nav class="art-nav" aria-label="مقالات أخرى">${next ? `<a href="${href.article(next.id)}"><small>المقالة التالية</small>${esc(dg(next.title))}</a>` : "<span></span>"}${prev ? `<a href="${href.article(prev.id)}"><small>المقالة السابقة</small>${esc(dg(prev.title))}</a>` : ""}</nav>` : ""}`;
+  return mkPage({
+    nav: "articles", path: href.article(a.id), html, wire: { t: "article" }, ogType: "article",
+    band: pageBand(c, `<span class="sec-ic" aria-hidden="true">${ic("scroll-text", 34)}</span>`, esc(dg(a.title)), adate(a) ? `${ic("calendar", 16)} ${adate(a)}` : "", "", "art-h"),
+    title: withSite(clip(a.title, 90)), description: desc,
+    jsonld: [c.ld, { "@context": "https://schema.org", "@type": "Article", headline: clip(a.title, 110), description: desc, inLanguage: "ar", url: SITE + href.article(a.id),
+      author: { "@type": "Person", name: FULL_NAME, url: SITE + "/" }, ...(a.source ? { isBasedOn: a.source } : {}) }],
+  });
+}
+
 function booksPage() {
   const DB = state.DB; if (!DB.books.length) return null;
   const groups = [];
   DB.books.forEach(k => { const g = k.group || "الكتب"; let e = groups.find(x => x.g === g); if (!e) groups.push(e = { g, items: [] }); e.items.push(k); });
-  const files = k => k.files || (k.url ? [{ label: "تحميل", url: k.url }] : []);
+  const files = k => (k.files && k.files.length ? k.files : k.url ? [{ label: "تحميل", url: k.url }] : []), pdf = DB.books.some(k => files(k).length);
   const card = (k, i) => {
     const f = files(k), multi = f.length > 1, main = k.title.split(/\s[–—-]\s/)[0].replace(/\s*\(.*$/, "");
     return `<article class="book" style="--i:${Math.min(i, 12)}"${safeLang(k.lang) ? ` lang="${safeLang(k.lang)}"` : ""}>
       <div class="cover">${k.cover ? `<img loading="lazy" src="${esc(safeUrl(k.cover))}" alt="">` : `<span class="cover-t" aria-hidden="true">${esc(main)}</span>`}</div>
       <div class="book-b"><h3>${esc(k.title)}</h3>${k.desc ? `<p>${esc(k.desc)}</p>` : ""}${k.note ? `<p class="note">${esc(k.note)}</p>` : ""}
-        <div class="btns">${f.map((x, n) => `<a class="btn${n === 0 && !multi ? " pri" : " sm"}" href="${esc(safeUrl(x.url))}" target="_blank" rel="noopener" aria-label="${esc((multi ? x.label : "تحميل") + " — " + k.title)}">${n === 0 || !multi ? ic("download", 16) + " " : ""}${esc(multi ? x.label : (x.label || "تحميل"))}</a>`).join("")}</div></div></article>`;
+        ${f.length ? `<div class="btns">` : ""}${f.map((x, n) => `<a class="btn${n === 0 && !multi ? " pri" : " sm"}" href="${esc(safeUrl(x.url))}" target="_blank" rel="noopener" aria-label="${esc((multi ? x.label : "تحميل") + " — " + k.title)}">${n === 0 || !multi ? ic("download", 16) + " " : ""}${esc(multi ? x.label : (x.label || "تحميل"))}</a>`).join("")}${f.length ? "</div>" : ""}</div></article>`;
   };
   const c = crumbs([{ t: "الكتب" }]);
   return mkPage({
     nav: "books", path: "/books/",
     band: pageBand(c, `<span class="sec-ic" aria-hidden="true">${ic("book-open", 34)}</span>`, "الكتب", `${secById.books.desc} — ${counted(DB.books.length, "book")}`),
     html: `${groups.map(g => `<section>${head2(esc(g.g))}<div class="books">${g.items.map(card).join("")}</div></section>`).join("")}`,
-    title: withSite(`الكتب — ${counted(DB.books.length, "book")} للقراءة والتحميل`), description: `مؤلفات ${NAME_FULL} وتحقيقاته وبحوثه للقراءة والتحميل (PDF).`, jsonld: [c.ld],
+    title: withSite(`الكتب — ${counted(DB.books.length, "book")}${pdf ? " للقراءة والتحميل" : ""}`),
+    description: clip(pdf ? `مؤلفات ${NAME_FULL} وشروحه للقراءة والتحميل (PDF).` : `كتب ${NAME_FULL} المطبوعة: ${DB.books.map(k => k.title).join("، ")}.`, 200), jsonld: [c.ld],
   });
 }
 
@@ -467,6 +507,8 @@ export function resolve(pathname, params = new URLSearchParams()) {
   if (!a || a === "index.html") p = home();
   else if (segs.length === 1 && a === "library") p = library();
   else if (segs.length === 1 && a === "books") p = booksPage();
+  else if (segs.length === 1 && a === "articles") p = articlesPage();
+  else if (segs.length === 2 && a === "article") p = articlePage(b);
   else if (segs.length === 1 && a === "about") p = aboutPage();
   else if (segs.length === 1 && a === "announcements") p = announcementsPage();
   else if (segs.length === 1 && a === "schedule" && SCHEDULE.items.length) p = schedulePage();
@@ -484,6 +526,7 @@ export function resolve(pathname, params = new URLSearchParams()) {
 /* ───────── Chrome: header, drawer, docked player, bottom bar, footer, <head> ───────── */
 const navItems = () => {
   const items = [...visible().map(s => ({ id: s.id, t: s.title, i: s.icon, h: href.section(s), n: s.id === "books" ? 0 : sectionCount(s.id) }))];
+  if (state.articles.length) items.splice(items.findIndex(x => x.id === "books") + 1 || items.length, 0, { id: "articles", t: "المقالات", i: "scroll-text", h: href.articles(), n: state.articles.length });
   if (state.bio) items.push({ id: "about", t: "عن الشيخ", i: "book-marked", h: href.about() });
   return items;
 };
@@ -526,7 +569,7 @@ export function chromeBottom(nav) {
 }
 /* Footer: a dark band like the header (star mark and name, the site's pages, the Sheikh's accounts, contact). */
 export const footer = () => {
-  const pages = [{ t: "كل الأقسام", h: href.library() }, ...(SCHEDULE.items.length ? [{ t: "جدول الدروس", h: href.schedule() }] : []), ...(state.ann.length ? [{ t: "إعلانات الدروس", h: href.announcements() }] : []),
+  const pages = [{ t: "كل الأقسام", h: href.library() }, ...(state.articles.length ? [{ t: "المقالات", h: href.articles() }] : []), ...(state.DB.books.length ? [{ t: "الكتب", h: href.books() }] : []), ...(SCHEDULE.items.length ? [{ t: "جدول الدروس", h: href.schedule() }] : []), ...(state.ann.length ? [{ t: "إعلانات الدروس", h: href.announcements() }] : []),
     ...(state.bio ? [{ t: "عن الشيخ", h: href.about() }] : []), ...(hasDocs() ? [{ t: "التزكيات والوصايا", h: href.documents() }] : []), { t: "البحث", h: href.search() }];
   return `<footer class="foot band"><div class="wrap foot-in">
   <div class="foot-id">
