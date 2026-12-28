@@ -1,9 +1,9 @@
 /* /progress/ (unlisted): the audio upload's progress. Uses the site's palette and fonts from /styles.css. */
 .pg{max-width:880px;margin:0 auto;padding:28px 18px 60px}
-.pg .bi{display:flex;flex-direction:column;gap:0}
+.pg .bi{display:flex;flex-direction:column;align-items:flex-start;gap:0}   /* RTL: the English line sits under the Arabic, on the right */
 .pg .bi>.en{font-size:.78em;color:var(--mute);line-height:1.5;text-align:start;font-family:Changa,system-ui,sans-serif}
 .pg-head h1{margin:0;font:400 clamp(34px,6vw,52px)/1.4 var(--display);color:var(--ink)}
-.pg-head h1 .en{font-size:.38em;letter-spacing:.02em}
+.pg .pg-head h1 .en{font-size:20px;letter-spacing:.02em;margin-top:-4px}
 .pg-sub{margin:4px 0 22px;color:var(--mute)}
 .pg-small{font-size:14px;color:var(--mute);line-height:1.7}
 .pg-status{display:flex;gap:14px;align-items:flex-start;padding:16px 18px;border:1px solid var(--line);border-radius:6px;background:var(--card);margin-bottom:22px}
@@ -29,13 +29,17 @@
 .pg-note{margin:6px 0 20px}
 .pg-note .bi{margin-bottom:6px}
 .pg-card{padding:16px 18px;border:1px solid var(--line);border-radius:6px;background:var(--card);margin:14px 0}
-.pg-card h2,.pg-card summary{margin:0 0 10px;font-size:18px;font-weight:600}
-.pg-card summary{cursor:pointer;margin:0}
+.pg-card h2,summary{list-style:none}
+.pg-card summary{margin:0 0 10px;font-size:18px;font-weight:600}
+.pg-card summary{cursor:pointer;margin:0;display:flex;gap:10px;align-items:flex-start}
+.pg-card summary::before{content:"◂";color:var(--brass);line-height:1.8}
+.pg-card[open] summary::before{content:"▾"}
+.pg-card summary::-webkit-details-marker{display:none}
 .pg-card[open] summary{margin-bottom:12px}
 .pg-row{margin:10px 0}
 .pg-row-h{display:flex;justify-content:space-between;gap:12px;align-items:flex-end}
 .pg-num{flex:none;font-variant-numeric:tabular-nums;text-align:end}
-.pg-num .en{text-align:end}
+.pg-num .bi{align-items:flex-end}
 .pg-title{line-height:1.5}
 .pg-series{max-height:70vh;overflow:auto;padding-inline-end:6px}
 .pg-batches{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:6px}
