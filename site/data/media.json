@@ -11223,6 +11223,30 @@
   "duration": 1109,
   "src_size": 8870123
  },
+ "https://t.me/khutb_dafrani/103": {
+  "url": "https://pub-166c3964a1f54bd7ba63f62d4b4d1d8f.r2.dev/audio/1c7fe36a55f29f99.m4a",
+  "key": "audio/1c7fe36a55f29f99.m4a",
+  "sha256": "1c7fe36a55f29f999e4d333fe82d0e6ec5749839b950cab64468406350f60abb",
+  "size": 3762632,
+  "duration": 610,
+  "src_size": 7314243
+ },
+ "https://t.me/khutb_dafrani/104": {
+  "url": "https://pub-166c3964a1f54bd7ba63f62d4b4d1d8f.r2.dev/audio/e87bbe20f2592dd7.m4a",
+  "key": "audio/e87bbe20f2592dd7.m4a",
+  "sha256": "e87bbe20f2592dd7aac5fb8c00744cbfe100edd05e67103a7b2614fec1061d4b",
+  "size": 5428614,
+  "duration": 879,
+  "src_size": 14068550
+ },
+ "https://t.me/khutb_dafrani/105": {
+  "url": "https://pub-166c3964a1f54bd7ba63f62d4b4d1d8f.r2.dev/audio/f6037ba32f5d857b.m4a",
+  "key": "audio/f6037ba32f5d857b.m4a",
+  "sha256": "f6037ba32f5d857b052d7af7d7657869d34ebd6e84e788ffde43b74659a3bcf6",
+  "size": 4061039,
+  "duration": 658,
+  "src_size": 5262509
+ },
  "https://t.me/khutb_dafrani/108": {
   "url": "https://pub-166c3964a1f54bd7ba63f62d4b4d1d8f.r2.dev/audio/751247a24b3e7c4e.m4a",
   "key": "audio/751247a24b3e7c4e.m4a",
@@ -12758,6 +12782,182 @@
   "size": 4119025,
   "duration": 681,
   "src_size": 16350767
+ },
+ "https://t.me/khutb_dafrani/37": {
+  "url": "https://pub-166c3964a1f54bd7ba63f62d4b4d1d8f.r2.dev/audio/eca23dbd3435a20f.m4a",
+  "key": "audio/eca23dbd3435a20f.m4a",
+  "sha256": "eca23dbd3435a20ff6a7473544c5a15428effeb7f9544b3e4c00e245fb2d28f5",
+  "size": 4857235,
+  "duration": 787,
+  "src_size": 6301160
+ },
+ "https://t.me/khutb_dafrani/41": {
+  "url": "https://pub-166c3964a1f54bd7ba63f62d4b4d1d8f.r2.dev/audio/62ea352be2bb3a41.m4a",
+  "key": "audio/62ea352be2bb3a41.m4a",
+  "sha256": "62ea352be2bb3a41993d35adc64ae74cc08bac00823758a43b462a9cfc4649a7",
+  "size": 4652697,
+  "duration": 754,
+  "src_size": 11788189
+ },
+ "https://t.me/khutb_dafrani/43": {
+  "url": "https://pub-166c3964a1f54bd7ba63f62d4b4d1d8f.r2.dev/audio/ee3b78ec062b6f68.m4a",
+  "key": "audio/ee3b78ec062b6f68.m4a",
+  "sha256": "ee3b78ec062b6f68b2856c681e11a53700c84a03172f35927fe6a39efb7cbd70",
+  "size": 6334393,
+  "duration": 1026,
+  "src_size": 8216744
+ },
+ "https://t.me/khutb_dafrani/44": {
+  "url": "https://pub-166c3964a1f54bd7ba63f62d4b4d1d8f.r2.dev/audio/18e1ff3fa60c041c.m4a",
+  "key": "audio/18e1ff3fa60c041c.m4a",
+  "sha256": "18e1ff3fa60c041cc73b756b3ea3f606404ee9110d5a1a8451453549658eb435",
+  "size": 3785628,
+  "duration": 1198,
+  "src_size": 4792947
+ },
+ "https://t.me/khutb_dafrani/49": {
+  "url": "https://pub-166c3964a1f54bd7ba63f62d4b4d1d8f.r2.dev/audio/20c8572c51ff8c95.m4a",
+  "key": "audio/20c8572c51ff8c95.m4a",
+  "sha256": "20c8572c51ff8c95a312b70e9db9ee3dbe3da73b721efddc91cbf4ddd6c314be",
+  "size": 7514185,
+  "duration": 1218,
+  "src_size": 19495332
+ },
+ "https://t.me/khutb_dafrani/51": {
+  "url": "https://pub-166c3964a1f54bd7ba63f62d4b4d1d8f.r2.dev/audio/06b44d05d9f9cf18.m4a",
+  "key": "audio/06b44d05d9f9cf18.m4a",
+  "sha256": "06b44d05d9f9cf18bb2d85b471d88dad455344a906c3d2eaa361b181a3b990b2",
+  "size": 4201118,
+  "duration": 1331,
+  "src_size": 5327339
+ },
+ "https://t.me/khutb_dafrani/53": {
+  "url": "https://pub-166c3964a1f54bd7ba63f62d4b4d1d8f.r2.dev/audio/599bd4452d6a6295.m4a",
+  "key": "audio/599bd4452d6a6295.m4a",
+  "sha256": "599bd4452d6a62955e9b131c24a394923b73b394c29cf7ec3f3966f9a015a61f",
+  "size": 4249443,
+  "duration": 688,
+  "src_size": 30351404
+ },
+ "https://t.me/khutb_dafrani/55": {
+  "url": "https://pub-166c3964a1f54bd7ba63f62d4b4d1d8f.r2.dev/audio/787152a9d6511112.m4a",
+  "key": "audio/787152a9d6511112.m4a",
+  "sha256": "787152a9d651111265725ddbf8d3291a08e33af1ae158022913c3d0e9f1cbb59",
+  "size": 2973886,
+  "duration": 482,
+  "src_size": 5882383
+ },
+ "https://t.me/khutb_dafrani/56": {
+  "url": "https://pub-166c3964a1f54bd7ba63f62d4b4d1d8f.r2.dev/audio/3d54875c0a67662d.m4a",
+  "key": "audio/3d54875c0a67662d.m4a",
+  "sha256": "3d54875c0a67662d7e643c5df12d9d6dea2e7292f93427873301f9ac51d0a734",
+  "size": 3334411,
+  "duration": 540,
+  "src_size": 10176331
+ },
+ "https://t.me/khutb_dafrani/57": {
+  "url": "https://pub-166c3964a1f54bd7ba63f62d4b4d1d8f.r2.dev/audio/a05f21cf2d4f12ef.m4a",
+  "key": "audio/a05f21cf2d4f12ef.m4a",
+  "sha256": "a05f21cf2d4f12efc3cc2fc5a76ded028c014321b4df90c7350fbfab6c0c82ae",
+  "size": 5815665,
+  "duration": 942,
+  "src_size": 15080011
+ },
+ "https://t.me/khutb_dafrani/58": {
+  "url": "https://pub-166c3964a1f54bd7ba63f62d4b4d1d8f.r2.dev/audio/466713f022fc053a.m4a",
+  "key": "audio/466713f022fc053a.m4a",
+  "sha256": "466713f022fc053a384fa8bdc613db76644dfcc92cfcff6815970d8af583da03",
+  "size": 3172225,
+  "duration": 514,
+  "src_size": 8222929
+ },
+ "https://t.me/khutb_dafrani/59": {
+  "url": "https://pub-166c3964a1f54bd7ba63f62d4b4d1d8f.r2.dev/audio/7fdfecbb58e6924a.m4a",
+  "key": "audio/7fdfecbb58e6924a.m4a",
+  "sha256": "7fdfecbb58e6924aa2898ca90b47b1338ca4a5bdbd3c8c7b1d058c5f3bf98829",
+  "size": 3580548,
+  "duration": 580,
+  "src_size": 9280784
+ },
+ "https://t.me/khutb_dafrani/60": {
+  "url": "https://pub-166c3964a1f54bd7ba63f62d4b4d1d8f.r2.dev/audio/397ac2f6cf41347c.m4a",
+  "key": "audio/397ac2f6cf41347c.m4a",
+  "sha256": "397ac2f6cf41347ca5f18125e09e9063e71fca7fb695176751064002d36072da",
+  "size": 4562380,
+  "duration": 739,
+  "src_size": 11826573
+ },
+ "https://t.me/khutb_dafrani/61": {
+  "url": "https://pub-166c3964a1f54bd7ba63f62d4b4d1d8f.r2.dev/audio/d66efcda797d86f5.m4a",
+  "key": "audio/d66efcda797d86f5.m4a",
+  "sha256": "d66efcda797d86f523f92c0d4bdbd0d427419b83fb905fe13a26a05ea3b6980f",
+  "size": 4655960,
+  "duration": 754,
+  "src_size": 6034897
+ },
+ "https://t.me/khutb_dafrani/62": {
+  "url": "https://pub-166c3964a1f54bd7ba63f62d4b4d1d8f.r2.dev/audio/966689a03dc406a7.m4a",
+  "key": "audio/966689a03dc406a7.m4a",
+  "sha256": "966689a03dc406a7486ce31483adbf3d166c7b7793581b9bd4fa5771e62e5cf4",
+  "size": 3796498,
+  "duration": 615,
+  "src_size": 4921454
+ },
+ "https://t.me/khutb_dafrani/63": {
+  "url": "https://pub-166c3964a1f54bd7ba63f62d4b4d1d8f.r2.dev/audio/b959cb8571731a54.m4a",
+  "key": "audio/b959cb8571731a54.m4a",
+  "sha256": "b959cb8571731a54f0d238c2ab87b3ec59abb033e154a949ce63808aef3877c7",
+  "size": 4599001,
+  "duration": 745,
+  "src_size": 5961754
+ },
+ "https://t.me/khutb_dafrani/64": {
+  "url": "https://pub-166c3964a1f54bd7ba63f62d4b4d1d8f.r2.dev/audio/82cd0dddbbf44b87.m4a",
+  "key": "audio/82cd0dddbbf44b87.m4a",
+  "sha256": "82cd0dddbbf44b8770204a9ad2c7ae19d2113a54f3b78e36359ddbab90018715",
+  "size": 4631532,
+  "duration": 750,
+  "src_size": 6004804
+ },
+ "https://t.me/khutb_dafrani/65": {
+  "url": "https://pub-166c3964a1f54bd7ba63f62d4b4d1d8f.r2.dev/audio/7228559dac06f7d3.m4a",
+  "key": "audio/7228559dac06f7d3.m4a",
+  "sha256": "7228559dac06f7d3a9b9101885797a535767b1223a2c87f187b10fe9a60bd442",
+  "size": 3962825,
+  "duration": 642,
+  "src_size": 5137957
+ },
+ "https://t.me/khutb_dafrani/66": {
+  "url": "https://pub-166c3964a1f54bd7ba63f62d4b4d1d8f.r2.dev/audio/fc691161f4b68979.m4a",
+  "key": "audio/fc691161f4b68979.m4a",
+  "sha256": "fc691161f4b6897958b4baaa21ba5c6bce238d14b902d04d66883b6dc4462314",
+  "size": 4955315,
+  "duration": 803,
+  "src_size": 6424226
+ },
+ "https://t.me/khutb_dafrani/67": {
+  "url": "https://pub-166c3964a1f54bd7ba63f62d4b4d1d8f.r2.dev/audio/4a1aa8f786daa2d1.m4a",
+  "key": "audio/4a1aa8f786daa2d1.m4a",
+  "sha256": "4a1aa8f786daa2d118fad54004f794763cf9a3bf4db8b64726a3f2ad737af5fc",
+  "size": 3874165,
+  "duration": 628,
+  "src_size": 5022809
+ },
+ "https://t.me/khutb_dafrani/68": {
+  "url": "https://pub-166c3964a1f54bd7ba63f62d4b4d1d8f.r2.dev/audio/bba60aaa76a2a254.m4a",
+  "key": "audio/bba60aaa76a2a254.m4a",
+  "sha256": "bba60aaa76a2a25415c75d5c69c31531b1ed812fd3d16c37a66a18ef3e481084",
+  "size": 3257731,
+  "duration": 1027,
+  "src_size": 4109805
+ },
+ "https://t.me/khutb_dafrani/69": {
+  "url": "https://pub-166c3964a1f54bd7ba63f62d4b4d1d8f.r2.dev/audio/c027fd260e45bad3.m4a",
+  "key": "audio/c027fd260e45bad3.m4a",
+  "sha256": "c027fd260e45bad35ed3f788c8aa1f3d5226aae3e95650c91d2615eafc8e2941",
+  "size": 4687408,
+  "duration": 760,
+  "src_size": 6076902
  },
  "https://t.me/khutb_dafrani/71": {
   "url": "https://pub-166c3964a1f54bd7ba63f62d4b4d1d8f.r2.dev/audio/24c1a4b9a2b7e445.m4a",
