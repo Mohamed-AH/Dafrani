@@ -13,7 +13,7 @@
     "html_handling": "auto-trailing-slash",
     "not_found_handling": "404-page",
     "binding": "ASSETS",
-    "run_worker_first": ["/dl/*", "/health"]
+    "run_worker_first": ["/dl/*", "/health", "/progress/r2.json"]
   },
   "workers_dev": true,      // served at dafrani.<your-subdomain>.workers.dev until a domain is attached
   "preview_urls": true,
