@@ -22,5 +22,5 @@
   // The audio bucket: tools/fetch_audio.py uploads to it; /dl/<hash> reads it to save a lesson under its title.
   "r2_buckets": [{ "binding": "MEDIA", "bucket_name": "dafrani-media" }],
   // MEDIA_BASE: the bucket's public address (its r2.dev URL or a custom domain such as https://media.example.com), for /health.
-  "vars": { "MEDIA_BASE": "" }
+  "vars": { "MEDIA_BASE": "https://pub-166c3964a1f54bd7ba63f62d4b4d1d8f.r2.dev" }
 }
