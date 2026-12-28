@@ -194,10 +194,12 @@ async function refCountFor(P, ref) {
 async function run(root) {
   const P = await getJSON("/data/progress.json", { cache: "no-store" });
   const gh = `https://api.github.com/repos/${P.repo}`, br = encodeURIComponent(P.branch);
-  const [media, commits] = await Promise.all([
-    getJSON(`https://raw.githubusercontent.com/${P.repo}/${P.branch}/site/data/media.json`, { cache: "no-store" }).catch(() => null),
-    getJSON(`${gh}/commits?sha=${br}&path=site/data/media.json&per_page=100`, { headers: { Accept: "application/vnd.github+json" } }).catch(() => null),
-  ]);
+  const commits = await getJSON(`${gh}/commits?sha=${br}&path=site/data/media.json&per_page=100`, { headers: { Accept: "application/vnd.github+json" } }).catch(() => null);
+  // media.json at the newest commit, by its id: the branch address is cached for up to 5 minutes, so a batch could show
+  // as the last one while its lessons weren't counted yet. A commit's own address is new each time, so it is never stale.
+  const head = Array.isArray(commits) && commits[0] && /^[0-9a-f]{40}$/.test(commits[0].sha) ? commits[0].sha : P.branch;
+  const media = await getJSON(`https://raw.githubusercontent.com/${P.repo}/${head}/site/data/media.json`).catch(() =>
+    head === P.branch ? null : getJSON(`https://raw.githubusercontent.com/${P.repo}/${P.branch}/site/data/media.json`, { cache: "no-store" }).catch(() => null));
   const now = Date.now();
   // no commit list (GitHub's limit for one address is 60 requests an hour): fall back to the build's record of the last batch
   const cs = commits || (P.last_batch ? [{ sha: "build", commit: { committer: { date: P.last_batch.at }, message: P.last_batch.msg } }] : null);
