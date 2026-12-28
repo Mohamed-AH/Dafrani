@@ -71,6 +71,14 @@
   "duration": 1050,
   "src_size": 8984103
  },
+ "https://t.me/doros_dafrani/7578": {
+  "url": "https://pub-166c3964a1f54bd7ba63f62d4b4d1d8f.r2.dev/audio/195a8828155e1c44.m4a",
+  "key": "audio/195a8828155e1c44.m4a",
+  "sha256": "195a8828155e1c4408539547f168a829d8eb802f0e5f4f0bd3778f8d025aa164",
+  "size": 6681542,
+  "duration": 1083,
+  "src_size": 8999571
+ },
  "https://t.me/doros_dafrani/7606": {
   "url": "https://pub-166c3964a1f54bd7ba63f62d4b4d1d8f.r2.dev/audio/f71679cf2e6784f1.m4a",
   "key": "audio/f71679cf2e6784f1.m4a",
