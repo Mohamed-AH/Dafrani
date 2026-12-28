@@ -43,6 +43,16 @@ python tools/fetch_audio.py --export "~/Downloads/Telegram Desktop/ChatExport_â€
 Then commit `site/data/media.json` (or pass `--commit-every 25`). Mind [DEPLOY.md](../DEPLOY.md) step 3:
 once `media.json` exists, set `SHOW_UNHOSTED=1` to keep the lessons that aren't hosted yet.
 
+## Watching it: `/progress/`
+
+`/progress/` (not in the menu or the sitemap, `noindex`) shows, in Arabic and English, how many lessons are hosted and how
+many are left (also by channel and by series), hours of audio and GB stored, the last batches, the pace, the expected
+finish date, and whether uploads look paused (no new batch for 3 hours). It needs nothing to keep it current: the build
+writes `data/progress.json` (the lessons to host), and the page reads `site/data/media.json` and its commits from GitHub
+(`PROGRESS_REPO` / `PROGRESS_BRANCH` build variables, default `Mohamed-AH/dafrani` / `claude/dafrani-site`) when it opens
+and every 5 minutes. The pace is the lessons hosted per day over the last 7 days, pauses included. If GitHub can't be
+reached (an address may call its API 60 times an hour), it shows the numbers of the last build.
+
 ## What it does with each file
 
 1. Downloads the original from the post (one request every 4 seconds, waits when Telegram asks it to).
