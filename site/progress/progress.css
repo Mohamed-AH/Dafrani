@@ -1,0 +1,44 @@
+/* /progress/ (unlisted): the audio upload's progress. Uses the site's palette and fonts from /styles.css. */
+.pg{max-width:880px;margin:0 auto;padding:28px 18px 60px}
+.pg .bi{display:flex;flex-direction:column;gap:0}
+.pg .bi>.en{font-size:.78em;color:var(--mute);line-height:1.5;text-align:start;font-family:Changa,system-ui,sans-serif}
+.pg-head h1{margin:0;font:400 clamp(34px,6vw,52px)/1.4 var(--display);color:var(--ink)}
+.pg-head h1 .en{font-size:.38em;letter-spacing:.02em}
+.pg-sub{margin:4px 0 22px;color:var(--mute)}
+.pg-small{font-size:14px;color:var(--mute);line-height:1.7}
+.pg-status{display:flex;gap:14px;align-items:flex-start;padding:16px 18px;border:1px solid var(--line);border-radius:6px;background:var(--card);margin-bottom:22px}
+.pg-status strong{font-size:19px}
+.pg-dot{width:14px;height:14px;border-radius:50%;margin-top:9px;flex:none;background:var(--brass)}
+.pg-ok .pg-dot{background:#3fa66b;box-shadow:0 0 0 5px rgba(63,166,107,.18)}
+.pg-warn{border-color:var(--rubric)}
+.pg-warn .pg-dot{background:var(--rubric);box-shadow:0 0 0 5px rgba(228,87,46,.18)}
+.pg-main{margin-bottom:18px}
+.pg-big{display:flex;align-items:baseline;gap:14px}
+.pg-big b{font-size:clamp(48px,10vw,76px);line-height:1.2;color:var(--brass);font-weight:700}
+.pg-big .en{font-size:22px;color:var(--mute)}
+.pg-bar{height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin:6px 0}
+.pg-bar i{display:block;height:100%;background:var(--rubric);border-radius:4px}
+.pg-bar-big{height:16px;border-radius:8px;margin:10px 0}
+.pg-bar.pg-full i{background:#3fa66b}
+.pg-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:18px 0 6px}
+.pg-stat{padding:14px 16px;border:1px solid var(--line);border-radius:6px;background:var(--card)}
+.pg-k{font-size:14px;color:var(--mute)}
+.pg-v{font-size:20px;font-weight:600;margin-top:4px}
+.pg-v .en{font-weight:400}
+.pg-eta .pg-v>.bi>.ar,.pg-left .pg-v>.bi>.ar{color:var(--brass)}
+.pg-note{margin:6px 0 20px}
+.pg-note .bi{margin-bottom:6px}
+.pg-card{padding:16px 18px;border:1px solid var(--line);border-radius:6px;background:var(--card);margin:14px 0}
+.pg-card h2,.pg-card summary{margin:0 0 10px;font-size:18px;font-weight:600}
+.pg-card summary{cursor:pointer;margin:0}
+.pg-card[open] summary{margin-bottom:12px}
+.pg-row{margin:10px 0}
+.pg-row-h{display:flex;justify-content:space-between;gap:12px;align-items:flex-end}
+.pg-num{flex:none;font-variant-numeric:tabular-nums;text-align:end}
+.pg-num .en{text-align:end}
+.pg-title{line-height:1.5}
+.pg-series{max-height:70vh;overflow:auto;padding-inline-end:6px}
+.pg-batches{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:6px}
+.pg-batches li{padding:6px 0;border-top:1px solid var(--line)}
+.pg-foot{margin-top:26px;display:grid;gap:10px}
+.pg-err{color:var(--rubric)}

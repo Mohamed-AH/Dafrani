@@ -3,6 +3,7 @@
    No dependencies. Run:  node scripts/build.mjs   (wrangler.jsonc runs it automatically on every deploy). */
 import fs from "node:fs";
 import path from "node:path";
+import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { init, setAnnouncements, setArticles, applyMedia, mergeLibraries, state, SITE, OFFICIAL_NAME, SHORT_NAME, byId, seriesById, SECTIONS, secById, isFlat, href, setSchedule, hasSchedule, hasDocs, CONTACT } from "../site/js/core.js";
 import { resolve, notFoundPage, chromeTop, chromeBottom, footer, headHtml } from "../site/js/views.js";
@@ -39,6 +40,28 @@ write("data/library.json", JSON.stringify(applyMedia(LIB, MEDIA)));   // the one
   const hosts = [...new Set(Object.values(MEDIA || {}).map(m => { try { const u = new URL(m.url); return u.protocol === "https:" ? u.origin : ""; } catch { return ""; } }).filter(Boolean))].sort();
   const hf = path.join(OUT, "_headers");
   fs.writeFileSync(hf, fs.readFileSync(hf, "utf8").replace(/media-src ([^;]*)/, (_, cur) => "media-src " + [...new Set([...cur.trim().split(/\s+/), ...hosts])].join(" ")));   // keeps the hosts _headers already lists
+}
+
+{ /* /progress/ (site/progress/, unlisted): how far tools/fetch_audio.py has got. data/progress.json lists the lessons it has to host,
+     by channel, with their durations and series, and what was hosted when this build ran. The page reads the live state
+     (media.json and its commit list) from GitHub when it opens, and falls back to this snapshot. */
+  const RAW = readJSON("data/library.json", true) || {}, POST = /^https:\/\/t\.me\/(?:c\/)?([A-Za-z0-9_]{4,32})\/(\d+)$/;
+  const skip = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, "data/no_audio.json"), "utf8")); } catch { return {}; } })();
+  const series = (RAW.series || []).map(s => [s.id, s.title]), sIdx = new Map(series.map(([id], i) => [id, i]));
+  const channels = {};
+  for (const l of RAW.lessons || []) {   // the same choice as todo_list() in tools/fetch_audio.py, without "not hosted yet"
+    const m = l.kind === "audio" && !l.src && POST.exec(l.tg || "");
+    if (!m || Object.prototype.hasOwnProperty.call(skip, l.tg)) continue;
+    const c = channels[m[1]] ||= { ids: [], dur: [], ser: [], hosted: [] };
+    c.ids.push(+m[2]); c.dur.push(Number.isFinite(l.duration) ? Math.round(l.duration) : 0); c.ser.push(sIdx.has(l.series) ? sIdx.get(l.series) : -1);
+    if (MEDIA && Object.prototype.hasOwnProperty.call(MEDIA, l.tg)) c.hosted.push(+m[2]);
+  }
+  let lastBatch = null;   // the last commit that changed media.json, if this checkout has git history (a shallow clone usually still has it)
+  try { lastBatch = execFileSync("git", ["-C", ROOT, "log", "-1", "--format=%cI%x09%s", "--", "site/data/media.json"], { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim() || null; } catch {}
+  const bytes = Object.values(MEDIA || {}).reduce((a, m) => a + (Number.isFinite(m?.size) ? m.size : 0), 0);
+  write("data/progress.json", JSON.stringify({ built: new Date().toISOString(), repo: process.env.PROGRESS_REPO || "Mohamed-AH/dafrani",
+    branch: process.env.PROGRESS_BRANCH || "claude/dafrani-site", last_batch: lastBatch && { at: lastBatch.split("\t")[0], msg: lastBatch.split("\t")[1] || "" },
+    hosted_bytes: bytes, series, channels }));
 }
 
 /* routes */
