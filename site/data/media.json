@@ -1487,6 +1487,142 @@
   "duration": 3862,
   "src_size": 61812079
  },
+ "https://t.me/doros_dafrani/5933": {
+  "url": "https://pub-166c3964a1f54bd7ba63f62d4b4d1d8f.r2.dev/audio/5ef78d07bf78ef2f.m4a",
+  "key": "audio/5ef78d07bf78ef2f.m4a",
+  "sha256": "5ef78d07bf78ef2f8940bcbc71e4d78935bee205746ca88952341133ac54394b",
+  "size": 27271000,
+  "duration": 4417,
+  "src_size": 70682426
+ },
+ "https://t.me/doros_dafrani/5934": {
+  "url": "https://pub-166c3964a1f54bd7ba63f62d4b4d1d8f.r2.dev/audio/d05d6b1935370385.m4a",
+  "key": "audio/d05d6b1935370385.m4a",
+  "sha256": "d05d6b19353703856a8378bc60a7201569a563b86f56bbc89e12c7fd55a2ac7f",
+  "size": 22157942,
+  "duration": 3590,
+  "src_size": 57448167
+ },
+ "https://t.me/doros_dafrani/5935": {
+  "url": "https://pub-166c3964a1f54bd7ba63f62d4b4d1d8f.r2.dev/audio/5837f7557d955fab.m4a",
+  "key": "audio/5837f7557d955fab.m4a",
+  "sha256": "5837f7557d955fabb23558266864a45cfbba108cf5fde44d4b829df68d05e74a",
+  "size": 28792542,
+  "duration": 4664,
+  "src_size": 74637574
+ },
+ "https://t.me/doros_dafrani/5936": {
+  "url": "https://pub-166c3964a1f54bd7ba63f62d4b4d1d8f.r2.dev/audio/b66da05e3e49ba48.m4a",
+  "key": "audio/b66da05e3e49ba48.m4a",
+  "sha256": "b66da05e3e49ba48a6c929d7f860a1839039b9706564c890b8355892384d7fa2",
+  "size": 17163507,
+  "duration": 2781,
+  "src_size": 44506897
+ },
+ "https://t.me/doros_dafrani/5937": {
+  "url": "https://pub-166c3964a1f54bd7ba63f62d4b4d1d8f.r2.dev/audio/14f90c908908ddc7.m4a",
+  "key": "audio/14f90c908908ddc7.m4a",
+  "sha256": "14f90c908908ddc70473ad69096d4536e6a60f4998007f814411a69ce30ea4b1",
+  "size": 23289096,
+  "duration": 3772,
+  "src_size": 60369284
+ },
+ "https://t.me/doros_dafrani/5938": {
+  "url": "https://pub-166c3964a1f54bd7ba63f62d4b4d1d8f.r2.dev/audio/dd5aeb2f8421c909.m4a",
+  "key": "audio/dd5aeb2f8421c909.m4a",
+  "sha256": "dd5aeb2f8421c9093e3dfe284c3ebd35c3eadbc5edfcd09daa9cfd498acbef93",
+  "size": 21850631,
+  "duration": 3539,
+  "src_size": 56636072
+ },
+ "https://t.me/doros_dafrani/5939": {
+  "url": "https://pub-166c3964a1f54bd7ba63f62d4b4d1d8f.r2.dev/audio/0ccb9bdaceadbb8c.m4a",
+  "key": "audio/0ccb9bdaceadbb8c.m4a",
+  "sha256": "0ccb9bdaceadbb8cfd419d16fb9b388d4efbe7578b441a42fbaf53ebcf46738d",
+  "size": 12755828,
+  "duration": 2066,
+  "src_size": 33073205
+ },
+ "https://t.me/doros_dafrani/5940": {
+  "url": "https://pub-166c3964a1f54bd7ba63f62d4b4d1d8f.r2.dev/audio/5ee4511c981e8881.m4a",
+  "key": "audio/5ee4511c981e8881.m4a",
+  "sha256": "5ee4511c981e88818409560b4b38a1fb118f1eb3a06b9edede6c024207ee08c3",
+  "size": 26392686,
+  "duration": 4275,
+  "src_size": 68416252
+ },
+ "https://t.me/doros_dafrani/5941": {
+  "url": "https://pub-166c3964a1f54bd7ba63f62d4b4d1d8f.r2.dev/audio/f4cf5813de077a72.m4a",
+  "key": "audio/f4cf5813de077a72.m4a",
+  "sha256": "f4cf5813de077a7228b99bdbcc9cd4e5b6baabdbacc353799ecc5fc106046bc3",
+  "size": 25905569,
+  "duration": 4197,
+  "src_size": 67156941
+ },
+ "https://t.me/doros_dafrani/5942": {
+  "url": "https://pub-166c3964a1f54bd7ba63f62d4b4d1d8f.r2.dev/audio/fc750cd14af9bb6f.m4a",
+  "key": "audio/fc750cd14af9bb6f.m4a",
+  "sha256": "fc750cd14af9bb6f4ab9ab3295e0d07f697e4b1e0ec3ed2e96c14f3f21d72443",
+  "size": 25924894,
+  "duration": 4200,
+  "src_size": 67235099
+ },
+ "https://t.me/doros_dafrani/5943": {
+  "url": "https://pub-166c3964a1f54bd7ba63f62d4b4d1d8f.r2.dev/audio/5a3971764116ebfc.m4a",
+  "key": "audio/5a3971764116ebfc.m4a",
+  "sha256": "5a3971764116ebfcc59391ab339654afbde1f87ee7ceee6a4765eb7d5cf1f93c",
+  "size": 23052833,
+  "duration": 3734,
+  "src_size": 59765750
+ },
+ "https://t.me/doros_dafrani/5944": {
+  "url": "https://pub-166c3964a1f54bd7ba63f62d4b4d1d8f.r2.dev/audio/78185aabd513d56d.m4a",
+  "key": "audio/78185aabd513d56d.m4a",
+  "sha256": "78185aabd513d56d61ffd5ebc631270300876b449d6597c838b6459b4f915ec1",
+  "size": 26350871,
+  "duration": 4268,
+  "src_size": 68309672
+ },
+ "https://t.me/doros_dafrani/5945": {
+  "url": "https://pub-166c3964a1f54bd7ba63f62d4b4d1d8f.r2.dev/audio/5892c52843b0a317.m4a",
+  "key": "audio/5892c52843b0a317.m4a",
+  "sha256": "5892c52843b0a317298749b566967ce9e53ffe9789c3206b7fccfc5a8a59a3dd",
+  "size": 30762529,
+  "duration": 4984,
+  "src_size": 79751723
+ },
+ "https://t.me/doros_dafrani/5946": {
+  "url": "https://pub-166c3964a1f54bd7ba63f62d4b4d1d8f.r2.dev/audio/7a38a8766ce772d5.m4a",
+  "key": "audio/7a38a8766ce772d5.m4a",
+  "sha256": "7a38a8766ce772d5db42a59b0897240e3ea531995656cc9b0f28415fd06c2d5b",
+  "size": 28384785,
+  "duration": 4597,
+  "src_size": 73573032
+ },
+ "https://t.me/doros_dafrani/5947": {
+  "url": "https://pub-166c3964a1f54bd7ba63f62d4b4d1d8f.r2.dev/audio/1ca826009714e587.m4a",
+  "key": "audio/1ca826009714e587.m4a",
+  "sha256": "1ca826009714e58760e7ca6ed50bde99217165a60dc606895e96891542497541",
+  "size": 31421719,
+  "duration": 5090,
+  "src_size": 81462848
+ },
+ "https://t.me/doros_dafrani/5950": {
+  "url": "https://pub-166c3964a1f54bd7ba63f62d4b4d1d8f.r2.dev/audio/1bc37989f50ae565.m4a",
+  "key": "audio/1bc37989f50ae565.m4a",
+  "sha256": "1bc37989f50ae565b04a73fb761ff8b1b00e7e0601ae819624b1409ace38c05c",
+  "size": 33354897,
+  "duration": 5403,
+  "src_size": 86461222
+ },
+ "https://t.me/doros_dafrani/5951": {
+  "url": "https://pub-166c3964a1f54bd7ba63f62d4b4d1d8f.r2.dev/audio/4d7c7a1d5293f866.m4a",
+  "key": "audio/4d7c7a1d5293f866.m4a",
+  "sha256": "4d7c7a1d5293f866255bfe36d8357215de0b99cdb814704449b30e94dbb653c9",
+  "size": 24519381,
+  "duration": 3972,
+  "src_size": 63557894
+ },
  "https://t.me/doros_dafrani/6330": {
   "url": "https://pub-166c3964a1f54bd7ba63f62d4b4d1d8f.r2.dev/audio/300b4d898e0ab581.m4a",
   "key": "audio/300b4d898e0ab581.m4a",
