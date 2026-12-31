@@ -23,6 +23,206 @@
   "duration": 3603,
   "src_size": 57641993
  },
+ "https://t.me/doros_dafrani/5449": {
+  "url": "https://pub-166c3964a1f54bd7ba63f62d4b4d1d8f.r2.dev/audio/d6dacc221801babd.m4a",
+  "key": "audio/d6dacc221801babd.m4a",
+  "sha256": "d6dacc221801babde3fd0e9d23c5893cd5127068dee40cbea260b0d37c4672d0",
+  "size": 20096726,
+  "duration": 3255,
+  "src_size": 52081464
+ },
+ "https://t.me/doros_dafrani/5450": {
+  "url": "https://pub-166c3964a1f54bd7ba63f62d4b4d1d8f.r2.dev/audio/53bb311a260d7dc7.m4a",
+  "key": "audio/53bb311a260d7dc7.m4a",
+  "sha256": "53bb311a260d7dc7b69a17740abf1253a298d76273a1bacee8b397b77c38fff4",
+  "size": 22545122,
+  "duration": 3652,
+  "src_size": 58430264
+ },
+ "https://t.me/doros_dafrani/5451": {
+  "url": "https://pub-166c3964a1f54bd7ba63f62d4b4d1d8f.r2.dev/audio/3844b2d7ffa935a0.m4a",
+  "key": "audio/3844b2d7ffa935a0.m4a",
+  "sha256": "3844b2d7ffa935a0cde5b70d5def7b2981458083b579a3ed5cbe4cade989f0f2",
+  "size": 15958129,
+  "duration": 2585,
+  "src_size": 41359975
+ },
+ "https://t.me/doros_dafrani/5452": {
+  "url": "https://pub-166c3964a1f54bd7ba63f62d4b4d1d8f.r2.dev/audio/ad9f9a0f9992b6e7.m4a",
+  "key": "audio/ad9f9a0f9992b6e7.m4a",
+  "sha256": "ad9f9a0f9992b6e72a7b05d4b6eeb7ffe4c369fcb0368234c750b0e9b0be7df4",
+  "size": 17384144,
+  "duration": 2816,
+  "src_size": 45064628
+ },
+ "https://t.me/doros_dafrani/5453": {
+  "url": "https://pub-166c3964a1f54bd7ba63f62d4b4d1d8f.r2.dev/audio/c7e27ca3375e5118.m4a",
+  "key": "audio/c7e27ca3375e5118.m4a",
+  "sha256": "c7e27ca3375e5118be3c0b9eb281f5647945c0eda4bc5241a1c1de4f864a0e59",
+  "size": 22635804,
+  "duration": 3667,
+  "src_size": 58668918
+ },
+ "https://t.me/doros_dafrani/5454": {
+  "url": "https://pub-166c3964a1f54bd7ba63f62d4b4d1d8f.r2.dev/audio/3508285746525ba3.m4a",
+  "key": "audio/3508285746525ba3.m4a",
+  "sha256": "3508285746525ba3ae0fb0d51326d82c13c6b221c586f3ac80d0888c10249729",
+  "size": 18436401,
+  "duration": 2987,
+  "src_size": 47791948
+ },
+ "https://t.me/doros_dafrani/5455": {
+  "url": "https://pub-166c3964a1f54bd7ba63f62d4b4d1d8f.r2.dev/audio/015e0c887e6724b2.m4a",
+  "key": "audio/015e0c887e6724b2.m4a",
+  "sha256": "015e0c887e6724b22204b5ff657cf8e0e58740dd9a6639588b89d9edb1eaf575",
+  "size": 22589638,
+  "duration": 3659,
+  "src_size": 58549800
+ },
+ "https://t.me/doros_dafrani/5456": {
+  "url": "https://pub-166c3964a1f54bd7ba63f62d4b4d1d8f.r2.dev/audio/67c215f44cf28526.m4a",
+  "key": "audio/67c215f44cf28526.m4a",
+  "sha256": "67c215f44cf28526ac5019df16c4372f214b868a0475e0ae08b3ae16b39fb307",
+  "size": 16986690,
+  "duration": 2752,
+  "src_size": 44026136
+ },
+ "https://t.me/doros_dafrani/5457": {
+  "url": "https://pub-166c3964a1f54bd7ba63f62d4b4d1d8f.r2.dev/audio/6085307bdef32206.m4a",
+  "key": "audio/6085307bdef32206.m4a",
+  "sha256": "6085307bdef3220614dc15ba73c99035a7f458181cfa82221b679520b35552a0",
+  "size": 20270156,
+  "duration": 3284,
+  "src_size": 52537039
+ },
+ "https://t.me/doros_dafrani/5458": {
+  "url": "https://pub-166c3964a1f54bd7ba63f62d4b4d1d8f.r2.dev/audio/928c3399f3e17bb4.m4a",
+  "key": "audio/928c3399f3e17bb4.m4a",
+  "sha256": "928c3399f3e17bb41ce7ede68c0c6e4dbcc6fe75f963ea427c2522fe2172b45d",
+  "size": 10640057,
+  "duration": 1723,
+  "src_size": 27569829
+ },
+ "https://t.me/doros_dafrani/5459": {
+  "url": "https://pub-166c3964a1f54bd7ba63f62d4b4d1d8f.r2.dev/audio/62e7b1053c412d49.m4a",
+  "key": "audio/62e7b1053c412d49.m4a",
+  "sha256": "62e7b1053c412d49dce572eb26c7fad64a65d8651eefb5f5550a74c51679a5bc",
+  "size": 30170334,
+  "duration": 4888,
+  "src_size": 78200987
+ },
+ "https://t.me/doros_dafrani/5460": {
+  "url": "https://pub-166c3964a1f54bd7ba63f62d4b4d1d8f.r2.dev/audio/3e5edf141a6cd717.m4a",
+  "key": "audio/3e5edf141a6cd717.m4a",
+  "sha256": "3e5edf141a6cd717c1d1a131fa3868c01a44e48b549aeb66b485bd7f7a4e8fe3",
+  "size": 10944574,
+  "duration": 1773,
+  "src_size": 28361862
+ },
+ "https://t.me/doros_dafrani/5461": {
+  "url": "https://pub-166c3964a1f54bd7ba63f62d4b4d1d8f.r2.dev/audio/d466fd32756da5b8.m4a",
+  "key": "audio/d466fd32756da5b8.m4a",
+  "sha256": "d466fd32756da5b82fd2d2b3a372b1c4d964f17a68793355eb36f2aa17434b77",
+  "size": 29567132,
+  "duration": 4790,
+  "src_size": 76634058
+ },
+ "https://t.me/doros_dafrani/5462": {
+  "url": "https://pub-166c3964a1f54bd7ba63f62d4b4d1d8f.r2.dev/audio/2432267ff4aace5a.m4a",
+  "key": "audio/2432267ff4aace5a.m4a",
+  "sha256": "2432267ff4aace5a660e021df72b829be7df00da54ba0102d52e5c724be758b1",
+  "size": 10133124,
+  "duration": 1641,
+  "src_size": 26262035
+ },
+ "https://t.me/doros_dafrani/5463": {
+  "url": "https://pub-166c3964a1f54bd7ba63f62d4b4d1d8f.r2.dev/audio/bbe8c75f63754df6.m4a",
+  "key": "audio/bbe8c75f63754df6.m4a",
+  "sha256": "bbe8c75f63754df67cbf6640ce4752818a8849e9a29ef8969a7adbd17a0e157f",
+  "size": 16859538,
+  "duration": 2731,
+  "src_size": 43698456
+ },
+ "https://t.me/doros_dafrani/5464": {
+  "url": "https://pub-166c3964a1f54bd7ba63f62d4b4d1d8f.r2.dev/audio/ed272c252311f507.m4a",
+  "key": "audio/ed272c252311f507.m4a",
+  "sha256": "ed272c252311f507d32e82a65fe431d6c7c7fef2e5fb523ffa6fc3b2bea85b2f",
+  "size": 8441538,
+  "duration": 1367,
+  "src_size": 21873881
+ },
+ "https://t.me/doros_dafrani/5465": {
+  "url": "https://pub-166c3964a1f54bd7ba63f62d4b4d1d8f.r2.dev/audio/8334b8d25a0fa53b.m4a",
+  "key": "audio/8334b8d25a0fa53b.m4a",
+  "sha256": "8334b8d25a0fa53beaa242f653e135eb3d0415ceff0b8ab345cb88c4bee942f7",
+  "size": 42105311,
+  "duration": 6820,
+  "src_size": 109128993
+ },
+ "https://t.me/doros_dafrani/5466": {
+  "url": "https://pub-166c3964a1f54bd7ba63f62d4b4d1d8f.r2.dev/audio/486f524d08400638.m4a",
+  "key": "audio/486f524d08400638.m4a",
+  "sha256": "486f524d08400638df615909a6264e3e0ed73eab4674baef84fd4b73b92046ba",
+  "size": 6067974,
+  "duration": 983,
+  "src_size": 15722776
+ },
+ "https://t.me/doros_dafrani/5467": {
+  "url": "https://pub-166c3964a1f54bd7ba63f62d4b4d1d8f.r2.dev/audio/d0e608aad349db64.m4a",
+  "key": "audio/d0e608aad349db64.m4a",
+  "sha256": "d0e608aad349db6443e9a96b0f117670c60066b97fd76b6956babab8d1da8f7e",
+  "size": 31653148,
+  "duration": 5127,
+  "src_size": 82038270
+ },
+ "https://t.me/doros_dafrani/5468": {
+  "url": "https://pub-166c3964a1f54bd7ba63f62d4b4d1d8f.r2.dev/audio/27a195f7a7d2ac91.m4a",
+  "key": "audio/27a195f7a7d2ac91.m4a",
+  "sha256": "27a195f7a7d2ac91f5181f6a5a3493fbb233e097a3626e64494779070cb743e3",
+  "size": 7400217,
+  "duration": 1199,
+  "src_size": 19178881
+ },
+ "https://t.me/doros_dafrani/5469": {
+  "url": "https://pub-166c3964a1f54bd7ba63f62d4b4d1d8f.r2.dev/audio/070c912d9c8abae9.m4a",
+  "key": "audio/070c912d9c8abae9.m4a",
+  "sha256": "070c912d9c8abae91e75f7cd16e569c3ea5bd5a1fa055fde7ef23093992ebd4d",
+  "size": 17090177,
+  "duration": 2768,
+  "src_size": 44296138
+ },
+ "https://t.me/doros_dafrani/5470": {
+  "url": "https://pub-166c3964a1f54bd7ba63f62d4b4d1d8f.r2.dev/audio/530dd43b7318bce6.m4a",
+  "key": "audio/530dd43b7318bce6.m4a",
+  "sha256": "530dd43b7318bce6d97fee2befb971550ed8ef5faf9c86a4cf8ea08c680321cc",
+  "size": 5989414,
+  "duration": 970,
+  "src_size": 15520902
+ },
+ "https://t.me/doros_dafrani/5471": {
+  "url": "https://pub-166c3964a1f54bd7ba63f62d4b4d1d8f.r2.dev/audio/0688bf94298633f7.m4a",
+  "key": "audio/0688bf94298633f7.m4a",
+  "sha256": "0688bf94298633f7fbd54c62141fecc1c3dbbafab1e02577a18a85403e7c7d22",
+  "size": 20861096,
+  "duration": 3380,
+  "src_size": 54072484
+ },
+ "https://t.me/doros_dafrani/5472": {
+  "url": "https://pub-166c3964a1f54bd7ba63f62d4b4d1d8f.r2.dev/audio/32475bd96a3143c9.m4a",
+  "key": "audio/32475bd96a3143c9.m4a",
+  "sha256": "32475bd96a3143c9b0334d503696b33e11e22a5c3ccf1539fb6f749ba1de9bc9",
+  "size": 13972141,
+  "duration": 2263,
+  "src_size": 36208909
+ },
+ "https://t.me/doros_dafrani/5473": {
+  "url": "https://pub-166c3964a1f54bd7ba63f62d4b4d1d8f.r2.dev/audio/fdbb4bd4d71e4ade.m4a",
+  "key": "audio/fdbb4bd4d71e4ade.m4a",
+  "sha256": "fdbb4bd4d71e4ade233060bb5cd6260bb2ef4b26842a3538f3b0cc7e2f3d15f9",
+  "size": 25405555,
+  "duration": 4115,
+  "src_size": 65842633
+ },
  "https://t.me/doros_dafrani/5521": {
   "url": "https://pub-166c3964a1f54bd7ba63f62d4b4d1d8f.r2.dev/audio/38846599f3dcd40e.m4a",
   "key": "audio/38846599f3dcd40e.m4a",
